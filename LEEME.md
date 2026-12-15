@@ -12,3 +12,12 @@
 ## Descargar la lista (el día del lanzamiento)
 Abre `https://TU-WEB/api/exportar?clave=TU_CLAVE` (y `&pagina=2`, `3`… si hay más de 1.000).
 Importa el CSV en Brevo o MailerLite y envía el email de lanzamiento con enlace de baja.
+
+## Cambiar precios
+Los precios y lo que incluye cada plan están en un único bloque de datos dentro de `index.html`
+(`<script type="application/json" id="planes-data">`). Tras editarlo, ejecuta:
+
+    python3 herramientas/precios.py
+
+Regenera las tarjetas en el HTML (así se ven aunque no cargue JavaScript).
+`python3 herramientas/precios.py --comprobar` avisa si el HTML no está al día.

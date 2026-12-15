@@ -129,7 +129,7 @@ form.reg .btn{width:100%}
 @media(min-width:900px){.gift{grid-template-columns:1.2fr .8fr;padding:44px}}
 .checks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
 .checks li{display:flex;gap:12px;align-items:flex-start}
-.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:17px;margin-top:2px}
+.checks li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat;margin-top:2px}
 .wa{background:#fff;border-radius:18px;padding:18px;border:2px solid #d9c6ea;max-width:360px;margin:0 auto;width:100%}
 .wa .h{font-weight:700;font-size:17px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
 .bub{padding:10px 14px;border-radius:14px;margin:8px 0;font-size:17px;max-width:88%}
@@ -143,23 +143,41 @@ form.reg .btn{width:100%}
 @media(min-width:1000px){.cards.c3{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:24px}
 section.alt .card{background:var(--bg)}
-.card .ico{font-size:34px;line-height:1;margin-bottom:12px}
+.card .ico{width:36px;height:36px;margin-bottom:12px;color:var(--red)}
+.card .ico svg{width:36px;height:36px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card p{margin:0;color:var(--soft)}
 .card .tag{margin:0 0 10px}
 
 /* precios */
+.periodo{display:none;margin:0 auto 26px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:5px;gap:4px;flex-wrap:wrap;justify-content:center}
+.js .periodo{display:flex;width:max-content;max-width:100%}
+.periodo button{font-family:inherit;font-size:19px;font-weight:700;border:0;border-radius:15px;padding:10px 20px;min-height:48px;background:transparent;color:var(--ink);cursor:pointer}
+.periodo button span{font-weight:600}
+.periodo button[aria-pressed="true"]{background:var(--red);color:#fff}
+.periodo button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .plans{display:grid;gap:18px;align-items:stretch}
 @media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
 .plan{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
 .plan.dest{border-color:var(--red);border-width:3px}
-.plan .badge{align-self:flex-start;font-size:16px;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:3px 12px;margin-bottom:10px}
-.plan .price{font-size:44px;font-weight:800;line-height:1;margin:6px 0 4px}
+.plan .badge{align-self:flex-start;font-size:16px;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:4px 12px;margin-bottom:10px}
+.plan h3{margin-bottom:4px}
+.plan .for{color:var(--soft);margin:0 0 14px}
+.plan .price{font-size:44px;font-weight:800;line-height:1.1;margin:0}
 .plan .price small{font-size:19px;font-weight:600;color:var(--soft)}
-.plan .for{color:var(--soft);margin-bottom:16px}
-.plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;flex:1}
+.plan .eq,.plan .iva,.plan .nota{font-size:16px;color:var(--soft);margin:6px 0 0}
+.plan .nota{font-weight:600;color:var(--ink)}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;flex:1;align-content:start}
 .plan li{display:flex;gap:10px}
-.plan li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
-.oferta{margin:26px auto 0;max-width:760px;text-align:center;font-weight:700;font-size:21px;background:var(--tint);border:2px solid #f3c5bf;border-radius:14px;padding:16px 20px}
+.plan li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c41a15' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
+.plan .a{display:none}
+.anual .plan .m{display:none}
+.anual .plan span.a{display:inline}
+.anual .plan p.a{display:block}
+.js .solo-nojs{display:none}
+.letra{max-width:760px;margin:22px auto 0;text-align:center;font-size:16px;color:var(--soft)}
+.oferta{margin:0 auto 22px;max-width:640px;text-align:center;font-weight:700;font-size:20px;background:var(--tint);border:2px solid var(--red);color:var(--ink);border-radius:14px;padding:14px 18px}
+.oferta strong{color:var(--red-dark)}
+.plan-elegido{margin:0;font-weight:700;color:var(--red-dark)}
 
 /* faq */
 .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
@@ -181,6 +199,7 @@ details > div p:last-child{margin:0}
 footer{padding:36px 0;border-top:1px solid var(--line);font-size:17px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -200,9 +219,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
   <div>
    <p class="brandline">¿Sigues vivo? · Un toque al día para que tu familia esté tranquila</p>
    <h1 id="titulo">¿Tus padres viven solos? Sabrás cada día que están bien.</h1>
-   <p class="lead">Un toque al día, a la hora que elijan. Si un día no llega, primero se lo recordamos y, si siguen sin responder, te avisamos a ti. Sin llamadas a todas horas y sin preocuparte de más.</p>
+   <p class="lead">Un toque al día, a la hora que elijan. Si un día no llega, primero se lo recordamos y, si siguen sin responder, te avisamos a ti. Solo te llamamos si no respondes. Y sin preocuparte de más.</p>
    <form class="reg" id="apuntate" method="POST" action="/api/registro" aria-label="Lista de espera">
     <input type="hidden" name="origen" value="portada">
+    <p class="plan-elegido" hidden></p>
     <p hidden><label>No rellenar: <input name="web" tabindex="-1" autocomplete="off"></label></p>
     <div>
      <label class="f" for="email1">Tu correo electrónico</label>
@@ -319,12 +339,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    <h2 id="h-casos">Para cualquier momento en que conviene que alguien lo sepa</h2>
   </div>
   <div class="cards c3">
-   <div class="card"><div class="ico" aria-hidden="true">🏠</div><h3>Vives solo</h3><p>Si un día te pasa algo en casa, alguien lo sabrá ese mismo día, no al cabo de una semana.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">🌙</div><h3>Sales de noche</h3><p>Pon una hora de vuelta. Si no confirmas que has llegado, tus amigos se enteran.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">💬</div><h3>Primera cita</h3><p>Modo cita: una amiga sabrá dónde estás y recibirá un aviso si no le confirmas que todo va bien.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">🥾</div><h3>Rutas y deporte</h3><p>Modo ruta: dices cuándo vuelves de la montaña o de correr y, si no confirmas, avisamos.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">✈️</div><h3>Viajes</h3><p>Modo viaje: marcas tu hora de llegada y tu círculo sabrá si has llegado bien.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">👵</div><h3>Padres mayores</h3><p>El uso principal: un toque o un WhatsApp al día, y toda la familia tranquila.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Vives solo</h3><p>Si un día te pasa algo en casa, alguien lo sabrá ese mismo día, no al cabo de una semana.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><h3>Sales de noche</h3><p>Pon una hora de vuelta. Si no confirmas que has llegado, tus amigos se enteran.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Primera cita</h3><p>Modo cita: una amiga sabrá dónde estás y recibirá un aviso si no le confirmas que todo va bien.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20l6-11 4 7 3-4 5 8z"/><path d="M7.5 12l1.5 1.5 1.5-1.5"/></svg></div><h3>Rutas y deporte</h3><p>Modo ruta: dices cuándo vuelves de la montaña o de correr y, si no confirmas, avisamos.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div><h3>Viajes</h3><p>Modo viaje: marcas tu hora de llegada y tu círculo sabrá si has llegado bien.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 13.5 18.5V20"/><path d="M14 20v-1a4 4 0 0 1 7.5-2"/></svg></div><h3>Padres mayores</h3><p>El uso principal: un toque o un WhatsApp al día, y toda la familia tranquila.</p></div>
   </div>
  </div>
 </section>
@@ -356,12 +376,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    <p class="lead">Así estamos construyendo ¿Sigues vivo?</p>
   </div>
   <div class="cards c3">
-   <div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Ubicación solo si hay alerta</h3><p>Nadie ve dónde estás en el día a día. Tu última ubicación solo se comparte si no respondes.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">🇪🇺</div><h3>Datos en la UE</h3><p>Guardaremos tus datos en servidores de la Unión Europea y cumpliendo el RGPD.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">🔒</div><h3>Cifrado</h3><p>Las comunicaciones y los datos irán cifrados.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">🚫</div><h3>Nunca vendemos datos</h3><p>No vendemos ni cedemos tus datos a nadie para publicidad.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">🚑</div><h3>No sustituye al 112</h3><p>¿Sigues vivo? avisa a tu gente. Si hay una emergencia, llama siempre al 112.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true">🙋</div><h3>Tú tienes el control</h3><p>Puedes ver, cambiar o borrar tus datos cuando quieras. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Ubicación solo si hay alerta</h3><p>Nadie ve dónde estás en el día a día. Tu última ubicación solo se comparte si no respondes.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></div><h3>Datos en la UE</h3><p>Guardaremos tus datos en servidores de la Unión Europea y cumpliendo el RGPD.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Cifrado</h3><p>Las comunicaciones y los datos irán cifrados.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Nunca vendemos datos</h3><p>No vendemos ni cedemos tus datos a nadie para publicidad.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div><h3>No sustituye al 112</h3><p>¿Sigues vivo? avisa a tu gente. Si hay una emergencia, llama siempre al 112.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Tú tienes el control</h3><p>Puedes ver, cambiar o borrar tus datos cuando quieras. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p></div>
   </div>
  </div>
 </section>
@@ -383,8 +403,112 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    <span class="kicker">Precios</span>
    <h2 id="h-precios">Empieza gratis. Para siempre.</h2>
   </div>
-  <div class="plans" id="planes"></div>
-  <p class="oferta" id="oferta"></p>
+  <!-- DATOS DE PRECIOS: cambia aquí precios y lo que incluye cada plan; después ejecuta  python3 herramientas/precios.py -->
+  <script type="application/json" id="planes-data">
+{
+ "selector": {
+  "mensual": "Mensual",
+  "anual": "Anual",
+  "ahorro": "ahorra hasta un 33%"
+ },
+ "iva": "IVA incluido",
+ "planes": [
+  {
+   "id": "basico",
+   "nombre": "Básico",
+   "sub": "Para empezar a cuidarte.",
+   "mensual": "0 €",
+   "periodo": "para siempre",
+   "incluye": [
+    "Check-in diario en la app con un toque",
+    "1 círculo de hasta 3 contactos",
+    "Aviso por WhatsApp si no respondes",
+    "Tu última ubicación en el aviso",
+    "1 hora fija de check-in",
+    "Pausar avisos (vacaciones, hospital, viaje)"
+   ],
+   "boton": "Apuntarme gratis"
+  },
+  {
+   "id": "premium",
+   "nombre": "Premium",
+   "sub": "Para quien sale, viaja y queda.",
+   "mensual": "4,99 €",
+   "anual": "39,99 €",
+   "anualMes": "3,33 €",
+   "incluye": [
+    "Todo lo de Básico",
+    "Círculos ilimitados",
+    "Aviso extra por SMS y llamada",
+    "Modos cita, ruta y viaje con temporizador",
+    "Horarios flexibles (varias horas, distintas según el día)"
+   ],
+   "boton": "Quiero Premium",
+   "para": "para-mi"
+  },
+  {
+   "id": "familia",
+   "nombre": "Familia",
+   "sub": "Para cuidar de tus padres sin que instalen nada.",
+   "mensual": "9,99 €",
+   "anual": "89,99 €",
+   "anualMes": "7,50 €",
+   "destacado": true,
+   "etiqueta": "El más elegido por las familias",
+   "nota": "Solo 2,50 € por persona al mes. Sin aparatos ni permanencia.",
+   "notaAnual": "Solo 1,87 € por persona al mes. Sin aparatos ni permanencia.",
+   "incluye": [
+    "Todo lo de Premium para hasta 4 personas protegidas",
+    "Check-in por WhatsApp, sin instalar la app",
+    "Panel para ver a todos de un vistazo",
+    "Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»"
+   ],
+   "boton": "Quiero el plan Familia",
+   "para": "para-mis-padres"
+  }
+ ],
+ "letraPequena": "Si dejas de pagar, vuelves al plan Básico: nunca te quedas sin protección. Sin permanencia, cancela cuando quieras. SMS y llamadas sujetos a uso razonable."
+}
+  </script>
+  <!-- PLANES:INICIO -->
+<div class="periodo" role="group" aria-label="Forma de pago">
+ <button type="button" data-periodo="mensual" aria-pressed="true">Mensual</button>
+ <button type="button" data-periodo="anual" aria-pressed="false">Anual <span>(ahorra hasta un 33%)</span></button>
+</div>
+<div class="plans" id="planes">
+<article class="plan" aria-labelledby="plan-basico">
+ <h3 id="plan-basico">Básico</h3>
+ <p class="for">Para empezar a cuidarte.</p>
+ <p class="price">0 €<small> para siempre</small></p>
+ <p class="iva">IVA incluido</p>
+ <ul><li>Check-in diario en la app con un toque</li><li>1 círculo de hasta 3 contactos</li><li>Aviso por WhatsApp si no respondes</li><li>Tu última ubicación en el aviso</li><li>1 hora fija de check-in</li><li>Pausar avisos (vacaciones, hospital, viaje)</li></ul>
+ <a class="btn sec" href="#apuntate" data-origen="plan-basico" data-plan="Básico">Apuntarme gratis</a>
+</article>
+<article class="plan" aria-labelledby="plan-premium">
+ <h3 id="plan-premium">Premium</h3>
+ <p class="for">Para quien sale, viaja y queda.</p>
+ <p class="price"><span class="m">4,99 €<small>/mes</small></span><span class="a">39,99 €<small>/año</small></span></p>
+ <p class="eq a">Equivale a 3,33 €/mes</p>
+ <p class="eq solo-nojs">o 39,99 €/año (3,33 €/mes)</p>
+ <p class="iva">IVA incluido</p>
+ <ul><li>Todo lo de Básico</li><li>Círculos ilimitados</li><li>Aviso extra por SMS y llamada</li><li>Modos cita, ruta y viaje con temporizador</li><li>Horarios flexibles (varias horas, distintas según el día)</li></ul>
+ <a class="btn sec" href="#apuntate" data-origen="plan-premium" data-plan="Premium" data-para="para-mi">Quiero Premium</a>
+</article>
+<article class="plan dest" aria-labelledby="plan-familia">
+ <span class="badge">El más elegido por las familias</span>
+ <h3 id="plan-familia">Familia</h3>
+ <p class="for">Para cuidar de tus padres sin que instalen nada.</p>
+ <p class="price"><span class="m">9,99 €<small>/mes</small></span><span class="a">89,99 €<small>/año</small></span></p>
+ <p class="eq a">Equivale a 7,50 €/mes</p>
+ <p class="eq solo-nojs">o 89,99 €/año (7,50 €/mes)</p>
+ <p class="iva">IVA incluido</p>
+ <p class="nota"><span class="m">Solo 2,50 € por persona al mes. Sin aparatos ni permanencia.</span><span class="a">Solo 1,87 € por persona al mes. Sin aparatos ni permanencia.</span></p>
+ <ul><li>Todo lo de Premium para hasta 4 personas protegidas</li><li>Check-in por WhatsApp, sin instalar la app</li><li>Panel para ver a todos de un vistazo</li><li>Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»</li></ul>
+ <a class="btn" href="#apuntate" data-origen="plan-familia" data-plan="Familia" data-para="para-mis-padres">Quiero el plan Familia</a>
+</article>
+</div>
+<p class="letra">Si dejas de pagar, vuelves al plan Básico: nunca te quedas sin protección. Sin permanencia, cancela cuando quieras. SMS y llamadas sujetos a uso razonable.</p>
+<!-- PLANES:FIN -->
  </div>
 </section>
 
@@ -418,6 +542,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
     <h2 id="h-final">Que nadie pase días sin que alguien sepa de él</h2>
     <p class="lead">Apúntate a la lista de espera y te avisamos el día del lanzamiento.</p>
    </div>
+   <p class="oferta"><strong>Oferta de lanzamiento:</strong> los primeros 5.000 en apuntarse tendrán 3 meses de Premium gratis.</p>
    <form class="reg" method="POST" action="/api/registro" aria-label="Lista de espera (final)">
     <input type="hidden" name="origen" value="final">
     <p hidden><label>No rellenar: <input name="web" tabindex="-1" autocomplete="off"></label></p>
@@ -451,36 +576,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 </footer>
 
 <script>
-/* ==== PRECIOS: cambia aquí los planes y la oferta ==== */
-const PLANES = [
- { nombre: 'Básico', precio: '0 €', periodo: '', para: 'Para empezar', incluye: [
-   'Check-in diario en la app',
-   '1 círculo de hasta 5 contactos',
-   'Aviso por WhatsApp si no respondes' ] },
- { nombre: 'Premium', precio: '3,99 €', periodo: '/mes', para: 'Para ti', destacado: true, etiqueta: 'El más completo', incluye: [
-   'Todo lo de Básico',
-   'Varios círculos',
-   'Tu ubicación en el aviso',
-   'Aviso también por SMS y llamada',
-   'Modos cita, ruta y viaje' ] },
- { nombre: 'Familia', precio: '7,99 €', periodo: '/mes', para: 'Para cuidar de tus padres', incluye: [
-   'Todo lo de Premium para hasta 4 personas protegidas',
-   'Check-in diario por WhatsApp para los familiares que no quieran instalar la app' ] },
-];
-const OFERTA = 'Los primeros en apuntarse tendrán 3 meses de Premium gratis';
-/* ==================================================== */
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('planes').innerHTML = PLANES.map(p => `
- <div class="plan${p.destacado ? ' dest' : ''}">
-  ${p.etiqueta ? `<span class="badge">${esc(p.etiqueta)}</span>` : ''}
-  <h3>${esc(p.nombre)}</h3>
-  <p class="price">${esc(p.precio)}<small>${esc(p.periodo)}</small></p>
-  <p class="for">${esc(p.para)}</p>
-  <ul>${p.incluye.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-  <a class="btn${p.destacado ? '' : ' sec'}" href="#apuntate">Apuntarme</a>
- </div>`).join('');
-document.getElementById('oferta').textContent = OFERTA;
+/* precios: el HTML ya trae los planes; aquí solo se cambia entre mensual y anual */
+const precios = document.getElementById('precios');
+for (const b of precios.querySelectorAll('.periodo button')) {
+ b.addEventListener('click', () => {
+  const anual = b.dataset.periodo === 'anual';
+  precios.classList.toggle('anual', anual);
+  for (const x of precios.querySelectorAll('.periodo button')) x.setAttribute('aria-pressed', x === b);
+ });
+}
 
 /* lista de espera */
 for (const f of document.querySelectorAll('form.reg')) {
@@ -494,6 +598,7 @@ for (const f of document.querySelectorAll('form.reg')) {
    if (!r.ok) throw new Error(d.error || 'Algo ha fallado. Inténtalo de nuevo.');
    st.textContent = d.nuevo ? '¡Ya estás dentro! Te avisaremos por correo el día del lanzamiento.' : 'Ya estabas en la lista. Te avisaremos el día del lanzamiento.';
    f.reset();
+   const pe = f.querySelector('.plan-elegido'); if (pe) pe.hidden = true;
   } catch (err) {
    st.classList.add('err');
    st.textContent = err.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo de nuevo.' : err.message;
@@ -501,11 +606,18 @@ for (const f of document.querySelectorAll('form.reg')) {
  });
 }
 
-/* botón «Quiero que mis padres lo usen»: marca «Para mis padres» y lleva al formulario */
-for (const a of document.querySelectorAll('a[data-para]')) {
+/* botones que llevan al formulario: marcan «para quién» y el plan elegido */
+const f1 = document.getElementById('apuntate');
+for (const a of document.querySelectorAll('a[data-para], a[data-plan]')) {
  a.addEventListener('click', () => {
-  const r = document.querySelector(`#apuntate input[name=para][value="${a.dataset.para}"]`);
+  const r = a.dataset.para && f1.querySelector(`input[name=para][value="${a.dataset.para}"]`);
   if (r) r.checked = true;
+  if (a.dataset.plan) {
+   f1.elements.origen.value = a.dataset.origen;
+   const pe = f1.querySelector('.plan-elegido');
+   pe.textContent = 'Plan que te interesa: ' + a.dataset.plan;
+   pe.hidden = false;
+  }
   setTimeout(() => document.getElementById('email1').focus({ preventScroll: true }), 400);
  });
 }
