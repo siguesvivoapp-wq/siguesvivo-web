@@ -3,469 +3,521 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Sigues vivo?</title>
-<meta name="claude:search" content="Landing minimalista y limpia de una app española para iPhone y Android: creas círculos con familia y amigos y cada día, a tu hora, dices que estás bien con un toque. Fondo de puntos tenue con un foco suave que sigue al cursor, tarjetas que se elevan al pasar el ratón, un móvil con un botón de check-in pulsable, precios y lista de espera.">
+<title>¿Sigues vivo? · Un toque al día para que tu familia esté tranquila</title>
+<meta name="description" content="App española de check-in diario: un toque al día y tu familia sabe que estás bien. Si no respondes, avisamos a tu círculo. Ideal para padres mayores que viven solos. Apúntate a la lista de espera.">
 <link rel="icon" href="perfil.png">
-<meta property="og:title" content="¿Sigues vivo? · La app española para quien vive solo">
-<meta property="og:description" content="Un toque al día. Si un día no llega, avisamos a quien tú elijas.">
+<meta property="og:title" content="¿Sigues vivo? · Un toque al día para que tu familia esté tranquila">
+<meta property="og:description" content="Tus padres hacen un check-in al día. Si un día no llega, te avisamos. Apúntate a la lista de espera.">
 <meta property="og:image" content="perfil.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#c41a15">
 <style>
 :root{
- color-scheme:light dark;
- --bg:light-dark(#fafaf8,#0f0f10);
- --surface:light-dark(#ffffff,#161618);
- --ink:light-dark(#141414,#ededeb);
- --soft:light-dark(#6e6e6a,#9a9a96);
- --line:light-dark(rgba(20,20,20,.08),rgba(255,255,255,.08));
- --line-2:light-dark(rgba(20,20,20,.16),rgba(255,255,255,.16));
- --accent:#e0201b;
- --accent-soft:light-dark(rgba(224,32,27,.28),rgba(255,90,80,.32));
- --dot:light-dark(rgba(20,20,20,.07),rgba(255,255,255,.06));
- --ok:#14a05a;--yel:#f2b705;
- --shadow:0 1px 2px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.3));
- --shadow-up:0 8px 24px -12px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.6));
- --r:14px;--r-lg:20px;
- --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:clamp(72px,10vw,140px);
- --fs-xl:clamp(36px,5.2vw,60px);--fs-md:17px;--fs-sm:14px;
- --ease:cubic-bezier(.4,0,.2,1);--t1:150ms;--t2:220ms;--t3:300ms;
+ --bg:#fffaf7;
+ --surface:#ffffff;
+ --tint:#fdeeea;
+ --ink:#1a1414;
+ --soft:#4d4545;
+ --line:#e7dcd8;
+ --red:#c41a15;
+ --red-dark:#9e130f;
+ --green:#0f7a43;
+ --green-bg:#e3f5ea;
+ --focus:#1f4fd8;
+ --r:16px;
+ --wrap:1120px;
 }
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-theme=dark] .grain{opacity:.015}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .grain{opacity:.015}}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 var(--fs-md)/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
-/* fondo */
-.bg,.grain,.spot{position:fixed;inset:0;pointer-events:none;z-index:-1}
-.bg{background-image:radial-gradient(var(--dot) 1px,transparent 1.4px);background-size:24px 24px;mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 40%,transparent 100%)}
-.spot{inset:auto;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,light-dark(rgba(224,32,27,.05),rgba(255,90,80,.06)),transparent 60%);transform:translate3d(50vw,30vh,0);will-change:transform}
-.grain{opacity:.04;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.cur{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border:1px solid var(--line-2);border-radius:50%;pointer-events:none;z-index:50;opacity:0;transition:opacity var(--t3) var(--ease),width var(--t2) var(--ease),height var(--t2) var(--ease),margin var(--t2) var(--ease),border-color var(--t2) var(--ease);will-change:transform}
-.cur.on{opacity:1}.cur.big{width:48px;height:48px;margin:-24px 0 0 -24px;border-color:var(--accent-soft)}
-/* tipo */
-h1,h2{font-family:Inter,sans-serif;font-size:var(--fs-xl);font-weight:600;letter-spacing:-.035em;line-height:1.06;margin:0 0 var(--s3)}
-h3{font-size:var(--fs-md);font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:0 0 6px}
-p{margin:0 0 1em;max-width:58ch}
-small,.muted{color:var(--soft)}
-.band{padding-block:var(--s5);padding-inline:max(5vw,var(--s2))}
-.wrap{max-width:1120px;margin:0 auto}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
-a:not(.btn){color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--t3) var(--ease)}
-a:not(.btn):hover{background-size:100% 1px}
-/* nav */
-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:14px max(5vw,var(--s2));background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.logo{font-weight:600;font-size:var(--fs-md);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.logo .lg{width:28px;height:28px;flex:none}
-.es{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--soft)}
-.flag{width:18px;height:12px;border-radius:2px;background:linear-gradient(var(--accent) 25%,#ffc400 25% 75%,var(--accent) 75%);box-shadow:0 0 0 1px var(--line);flex:none}
-/* botones y campos */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 15px Inter,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;box-shadow:var(--shadow);transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t2) var(--ease),border-color var(--t2) var(--ease)}
-.btn::after{content:"→";display:inline-block;transition:transform var(--t2) var(--ease)}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-up);background:color-mix(in srgb,var(--ink) 88%,var(--accent))}
-.btn:hover::after{transform:translateX(3px)}
-.btn:active{transform:translateY(0);transition-duration:var(--t1)}
-form{display:flex;flex-wrap:wrap;gap:10px;max-width:480px}
-input,select{flex:1 1 200px;font:16px Inter,sans-serif;padding:0 18px;min-height:46px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);transition:border-color var(--t2) var(--ease),box-shadow var(--t2) var(--ease)}
-select{flex:1 1 150px}
-input:hover,select:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
-input:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px var(--line)}
-.ok{font-size:var(--fs-sm);color:var(--soft);margin-top:12px}
-form.reg{max-width:520px}
-.acepto{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-sm);color:var(--soft);line-height:1.45;cursor:pointer;text-align:left}
-.acepto input{flex:none;width:18px;height:18px;min-height:0;margin:2px 0 0;padding:0;box-shadow:none;accent-color:var(--accent)}
-.acepto a{color:var(--ink)}
-.ok.err{color:var(--accent)}
-.meta{max-width:520px;margin-top:var(--s3);padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);text-align:left}
-.meta-top{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-sm);color:var(--soft)}
-.meta-top b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
-.barra{height:10px;border-radius:99px;background:var(--line);margin:10px 0 8px;overflow:hidden}
-.barra i{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent);transition:width 1.2s var(--ease)}
-.m-txt{font-size:var(--fs-sm);color:var(--soft)}
-.m-txt b{color:var(--ink);font-variant-numeric:tabular-nums}
-.end .meta,.end form.reg{margin-inline:auto}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+img{max-width:100%;height:auto}
+a{color:var(--red-dark);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6.4vw,56px);font-weight:800}
+h2{font-size:clamp(28px,4.6vw,40px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 1em}
+.lead{font-size:clamp(20px,2.4vw,23px);color:var(--soft)}
+.kicker{display:inline-block;font-weight:700;font-size:17px;color:var(--red-dark);background:var(--tint);border-radius:99px;padding:6px 14px;margin-bottom:16px}
+section{padding:64px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.center{text-align:center}
+.intro{max-width:760px;margin:0 auto 36px}
 
-/* hero */
-.hero{padding-top:clamp(56px,8vw,110px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,80px);align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-sm);color:var(--soft);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:var(--s3);box-shadow:var(--shadow)}
-.lead{color:var(--soft);margin-bottom:var(--s4)}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:var(--s3);font-size:var(--fs-sm);color:var(--soft)}
-.trust span{display:inline-flex;align-items:center;gap:8px}
-.trust svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
-.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--s3)}
-.store{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 14px;font-size:12px;line-height:1.3;color:var(--soft);box-shadow:var(--shadow);transition:transform var(--t2) var(--ease),border-color var(--t2) var(--ease)}
-.store:hover{transform:translateY(-1px);border-color:var(--line-2)}
-.store b{display:block;color:var(--ink);font-size:var(--fs-sm);font-weight:600}
-.store svg{width:18px;height:18px;fill:var(--ink)}
-/* escenario */
-.stage{position:relative;height:clamp(500px,58vw,620px);perspective:1200px;display:grid;place-items:center}
-.halo{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line)}
-.ring{position:absolute;width:92%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);opacity:.6}
-.phone{position:relative;width:min(260px,62vw);aspect-ratio:9/19;background:#121212;border-radius:44px;padding:10px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 600ms var(--ease);box-shadow:0 30px 60px -30px rgba(0,0,0,.35),inset 0 0 0 1px #2a2a2a}
-.screen{height:100%;background:#fff;border-radius:35px;color:#141414;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 16px 22px;position:relative;overflow:hidden}
-.notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:76px;height:20px;background:#121212;border-radius:99px}
-.screen small{font-size:12px;color:#8a8a86}
-.screen .hi{font-weight:600;font-size:20px;letter-spacing:-.02em;margin:4px 0 0}
-.tap{margin:auto 0;width:72%;aspect-ratio:1;border-radius:50%;border:0;background:var(--accent);color:#fff;font:600 20px/1.15 Inter,sans-serif;cursor:pointer;box-shadow:0 0 0 12px rgba(224,32,27,.07),0 10px 24px -10px rgba(224,32,27,.55);transition:transform var(--t2) var(--ease),background-color var(--t3) var(--ease),box-shadow var(--t3) var(--ease);animation:beat 3.2s var(--ease) infinite}
-.tap:hover{transform:scale(1.02)}
-.tap:active{transform:scale(.97)}
-.tap.done{background:var(--ok);animation:none;box-shadow:0 0 0 12px rgba(20,160,90,.08),0 10px 24px -10px rgba(20,160,90,.55)}
-@keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.025)}16%{transform:scale(1)}}
-.days{display:flex;gap:6px;margin-bottom:10px}
-.days i{width:16px;height:16px;border-radius:50%;background:#ececea}
-.days i.t{background:#141414}.days i.n{background:var(--ok)}
-.fl{position:absolute;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;font-size:13px;line-height:1.4;box-shadow:var(--shadow-up);display:flex;gap:10px;align-items:center;max-width:220px;transform:translate3d(var(--x,0),var(--y,0),0);transition:transform 900ms var(--ease)}
-.fl b{display:block;font-size:var(--fs-sm);font-weight:600}
-.fl span:last-child{color:var(--soft)}
-.fl .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
-.fl svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.f1{top:12%;left:0}.f2{top:44%;right:0}.f3{bottom:6%;left:2%}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 26px;border-radius:14px;border:2px solid var(--red);background:var(--red);color:#fff;font-family:inherit;font-size:19px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.sec{background:transparent;color:var(--red-dark)}
+.btn.sec:hover{background:var(--tint)}
+.btn[disabled]{opacity:.6;cursor:default}
+
+/* cabecera */
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,250,247,.96);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:50%}
+header.top .btn{min-height:48px;padding:10px 20px;font-size:18px}
+
+/* portada */
+.hero{padding:40px 0 56px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+.brandline{font-size:22px;font-weight:700;color:var(--red-dark);margin-bottom:8px}
+
+/* formulario */
+form.reg{display:grid;gap:14px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:20px;margin-top:8px}
+form.reg label.f{font-weight:700;font-size:18px;display:block;margin-bottom:6px}
+form.reg input[type=email]{width:100%;min-height:56px;font:inherit;font-size:19px;padding:12px 14px;border:2px solid #9b8f8b;border-radius:12px;background:#fff;color:var(--ink)}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:18px;margin-bottom:8px;padding:0}
+.opts{display:grid;gap:8px}
+@media(min-width:560px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:18px}
+.opt input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--red);background:var(--tint);font-weight:700}
+.acepto{display:flex;gap:10px;align-items:flex-start;font-size:17px;color:var(--soft)}
+.acepto input{width:24px;height:24px;margin-top:2px;accent-color:var(--red);flex:none}
+form.reg .btn{width:100%}
+.estado{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:var(--green-bg);color:#0a4f2c;font-weight:600}
+.estado.err{background:#fde8e7;color:#8a0f0b}
+.nota{font-size:17px;color:var(--soft);margin-top:12px}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:8px 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-size:16px;line-height:1.2}
+.store b{display:block;font-size:19px}
+.store svg{width:26px;height:26px;fill:#fff;flex:none}
+.store .soon{display:block;font-size:16px;color:#ffd6d3}
+
+/* móvil */
+.phone{width:min(320px,86vw);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#141414;padding:12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+.screen{height:100%;border-radius:34px;background:#fff;display:flex;flex-direction:column;align-items:center;padding:28px 20px 22px;text-align:center;gap:10px}
+.screen .hola{font-size:16px;color:var(--soft);margin:0}
+.screen .q{font-size:24px;font-weight:800;margin:0}
+.tap{margin:auto 0;width:170px;height:170px;border-radius:50%;border:0;background:var(--red);color:#fff;font-family:inherit;font-size:26px;font-weight:800;line-height:1.15;box-shadow:0 0 0 14px rgba(196,26,21,.14);cursor:pointer}
+.tap.done{background:var(--green);box-shadow:0 0 0 14px rgba(15,122,67,.16)}
+.screen .msg{font-size:16px;color:var(--soft);margin:0;min-height:48px}
+.circ{display:flex;gap:10px;justify-content:center}
+.circ span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--green-bg);color:#0a4f2c;font-weight:800;font-size:15px;border:2px solid var(--green)}
+
+/* pasos */
+.steps{display:grid;gap:18px;counter-reset:p;list-style:none;padding:0;margin:0}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{background:var(--bg);border:2px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.steps li.main{border-color:var(--red);background:var(--tint)}
+.steps li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:21px;margin-bottom:12px}
+.tag{display:inline-block;font-size:16px;font-weight:700;border-radius:99px;padding:3px 12px;background:var(--ink);color:#fff;margin-bottom:10px}
+.tag.fam{background:#5b2a86}
+.alt-op{margin-top:24px;padding:18px 20px;border-left:6px solid #5b2a86;background:#f3ecfa;border-radius:10px}
+.alt-op p{margin:0}
+
+/* línea temporal */
+.timeline{list-style:none;padding:0;margin:0 auto;max-width:760px}
+.timeline li{display:grid;grid-template-columns:92px 1fr;gap:18px;position:relative;padding-bottom:28px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::after{content:"";position:absolute;left:45px;top:56px;bottom:4px;width:3px;background:var(--line)}
+.timeline li:last-child::after{display:none}
+.timeline .t{display:grid;place-items:center;width:92px;min-height:52px;border-radius:12px;background:var(--surface);border:2px solid var(--line);font-weight:800;font-size:18px;text-align:center;line-height:1.15;padding:4px;position:relative;z-index:1}
+.timeline li.alerta .t{background:var(--red);border-color:var(--red);color:#fff}
+.timeline h3{margin:10px 0 4px}
+.timeline p{margin:0;color:var(--soft)}
+
+/* regalo */
+.gift{display:grid;gap:28px;align-items:center;background:#f3ecfa;border:2px solid #d9c6ea;border-radius:24px;padding:28px 22px}
+@media(min-width:900px){.gift{grid-template-columns:1.2fr .8fr;padding:44px}}
+.checks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:17px;margin-top:2px}
+.wa{background:#fff;border-radius:18px;padding:18px;border:2px solid #d9c6ea;max-width:360px;margin:0 auto;width:100%}
+.wa .h{font-weight:700;font-size:17px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.bub{padding:10px 14px;border-radius:14px;margin:8px 0;font-size:17px;max-width:88%}
+.bub.in{background:#f1f1f1}
+.bub.out{background:#dcf8c6;margin-left:auto}
+.bub small{display:block;color:var(--soft);font-size:15px}
+
 /* tarjetas */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-top:var(--s4)}
-.card,.plan,.cl{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);transition:transform var(--t3) var(--ease),border-color var(--t3) var(--ease),box-shadow var(--t3) var(--ease);overflow:hidden}
-.card::before,.plan::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),light-dark(rgba(224,32,27,.05),rgba(255,90,80,.07)),transparent 70%);opacity:0;transition:opacity var(--t3) var(--ease);pointer-events:none}
-.card:hover,.plan:hover{transform:translateY(-3px);border-color:var(--accent-soft);box-shadow:var(--shadow-up)}
-.card:hover::before,.plan:hover::before{opacity:1}
-.card{padding:var(--s3)}
-.card svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:var(--s3);transition:transform var(--t3) var(--ease)}
-.card:hover svg{transform:translateX(3px)}
-.card svg .d{stroke:var(--accent)}
-.card p{color:var(--soft);font-size:15px;margin:0}
-/* círculo */
-.circ .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.cl{padding:var(--s2)}
-.ch{display:flex;justify-content:space-between;align-items:baseline;padding:6px 10px 14px;font-size:var(--fs-sm);color:var(--soft)}
-.ch b{font-size:var(--fs-md);font-weight:600;color:var(--ink)}
-.m{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 10px;border-top:1px solid var(--line);transition:transform var(--t2) var(--ease)}
-.m:hover{transform:translateX(4px)}
-.m b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.m span{font-size:var(--fs-sm);color:var(--soft)}.m small{font-size:12px}
-.m i{width:10px;height:10px;border-radius:50%}
-.m i.g{background:var(--ok);box-shadow:0 0 0 4px rgba(20,160,90,.12)}
-.m i.w{background:var(--yel);box-shadow:0 0 0 4px rgba(242,183,5,.15)}
-.pts{list-style:none;padding:0;margin:var(--s3) 0 0}
-.pts li{padding:12px 0 12px 22px;position:relative;color:var(--soft);border-top:1px solid var(--line)}
-.pts li b{color:var(--ink);font-weight:600}
-.pts li::before{content:"";position:absolute;left:2px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-/* seguridad */
-.safe .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
-.list div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--s2);padding:var(--s3) 0;border-top:1px solid var(--line)}
-.list div:last-child{border-bottom:1px solid var(--line)}
-.list svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t3) var(--ease)}
-.list div:hover svg{transform:translateX(3px)}
-.list p{margin:0;color:var(--soft);font-size:15px}
+.cards{display:grid;gap:16px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cards.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:24px}
+section.alt .card{background:var(--bg)}
+.card .ico{font-size:34px;line-height:1;margin-bottom:12px}
+.card p{margin:0;color:var(--soft)}
+.card .tag{margin:0 0 10px}
+
 /* precios */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s4);align-items:stretch}
-.plan{padding:var(--s3) var(--s3) var(--s4);display:flex;flex-direction:column}
-.plan.top{border-color:var(--line-2)}
-.price{font-size:var(--fs-xl);font-weight:600;letter-spacing:-.035em;line-height:1;margin:var(--s2) 0 6px}
-.price small{font-size:var(--fs-sm);font-weight:400;letter-spacing:0}
-.tag{position:absolute;top:var(--s3);right:var(--s3);font-size:12px;font-weight:500;color:var(--accent);border:1px solid var(--accent-soft);border-radius:999px;padding:2px 10px}
-.plan .sub{font-size:var(--fs-sm);margin:0}
-.plan ul{list-style:none;padding:0;margin:var(--s3) 0 0;font-size:15px}
-.plan li{padding:9px 0 9px 22px;position:relative;border-top:1px solid var(--line)}
-.plan li::before{content:"";position:absolute;left:1px;top:16px;width:9px;height:5px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);rotate:-45deg}
+.plans{display:grid;gap:18px;align-items:stretch}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.plan.dest{border-color:var(--red);border-width:3px}
+.plan .badge{align-self:flex-start;font-size:16px;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.plan .price{font-size:44px;font-weight:800;line-height:1;margin:6px 0 4px}
+.plan .price small{font-size:19px;font-weight:600;color:var(--soft)}
+.plan .for{color:var(--soft);margin-bottom:16px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
+.oferta{margin:26px auto 0;max-width:760px;text-align:center;font-weight:700;font-size:21px;background:var(--tint);border:2px solid #f3c5bf;border-radius:14px;padding:16px 20px}
+
 /* faq */
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s2);transition:color var(--t2) var(--ease)}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--surface);border:2px solid var(--line);border-radius:14px}
+summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;font-size:20px;position:relative;min-height:56px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--soft);font-weight:300;font-size:22px;line-height:1;transition:transform var(--t3) var(--ease)}
-summary:hover::after{transform:translateX(-2px)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:10px 0 0;color:var(--soft)}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:30px;font-weight:400;color:var(--red)}
+details[open] summary::after{content:"−"}
+details > div{padding:0 20px 18px;color:var(--soft)}
+details > div p:last-child{margin:0}
+
 /* final */
-.end{text-align:center;border-top:1px solid var(--line)}
-.end h2{max-width:18ch;margin-inline:auto}
-.end form{margin:var(--s4) auto 0;justify-content:center}
-footer{padding:var(--s3) max(5vw,var(--s2));font-size:var(--fs-sm);color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line)}
-/* entrada */
-.rv{opacity:0;transform:translateY(14px);animation:rise 700ms var(--ease) forwards;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
-@keyframes rise{to{opacity:1;transform:none}}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){
- .hero .wrap,.circ .wrap,.safe .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
- .plans{grid-template-columns:minmax(0,1fr)}
- .es span:last-child{display:none}
-}
-@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.fl{max-width:180px}}
-@media(hover:none){.cur,.spot{display:none}}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
- .rv{opacity:1;transform:none}.cur,.spot{display:none}
-}
+.final{background:var(--red);color:#fff}
+.final h2{color:#fff}
+.final .lead{color:#ffe7e4}
+.final .box{max-width:720px;margin:0 auto}
+.final form.reg{border:0;color:var(--ink)}
+
+footer{padding:36px 0;border-top:1px solid var(--line);font-size:17px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="cur" aria-hidden="true"></div>
-<nav>
- <span class="logo"><svg class="lg" viewBox="0 0 1080 1080" aria-hidden="true"><rect width="1080" height="1080" rx="240" fill="#e0201b"/><g fill="#fff"><circle cx="540" cy="540" r="120"/><circle cx="540" cy="250" r="62"/><circle cx="791" cy="395" r="62"/><circle cx="791" cy="685" r="62"/><circle cx="540" cy="830" r="62"/><circle cx="289" cy="685" r="62" opacity=".45"/><circle cx="289" cy="395" r="62"/></g></svg>¿Sigues vivo?</span>
- <span class="es"><span class="flag"></span><span>Hecha en España</span></span>
- <a class="btn" href="#apuntate">Apúntate</a>
-</nav>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<section class="band hero">
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#"><img src="perfil.png" alt="" width="40" height="40">¿Sigues vivo?</a>
+  <a class="btn" href="#apuntate">Apúntate</a>
+ </div>
+</header>
+
+<main id="contenido">
+
+<!-- 2. PORTADA -->
+<section class="hero" aria-labelledby="titulo">
  <div class="wrap">
   <div>
-   <span class="pill"><span class="flag"></span>La app española para cuidarnos entre todos</span>
-   <h1>Cada día, tu gente sabe que estás bien.</h1>
-   <p class="lead">Crea círculos con tu familia y tus amigos. A la hora que tú elijas, un toque para decir que estás bien, y ves el punto verde de los tuyos. Si alguien no responde, su círculo lo sabe.</p>
-   <form class="reg" method="POST" action="/api/registro" data-origen="portada">
+   <p class="brandline">¿Sigues vivo? · Un toque al día para que tu familia esté tranquila</p>
+   <h1 id="titulo">¿Tus padres viven solos? Sabrás cada día que están bien.</h1>
+   <p class="lead">Un toque al día, a la hora que elijan. Si un día no llega, primero se lo recordamos y, si siguen sin responder, te avisamos a ti. Sin llamadas a todas horas y sin preocuparte de más.</p>
+   <form class="reg" id="apuntate" method="POST" action="/api/registro" aria-label="Lista de espera">
     <input type="hidden" name="origen" value="portada">
     <p hidden><label>No rellenar: <input name="web" tabindex="-1" autocomplete="off"></label></p>
-    <input id="email1" name="email" type="email" required maxlength="254" placeholder="Tu email" aria-label="Tu email" autocomplete="email">
-    <select id="para1" name="para" aria-label="¿Para quién?"><option value="para-mi">Es para mí</option><option value="para-mis-padres">Es para mis padres</option><option value="para-los-dos">Para los dos</option></select>
-    <button class="btn" type="submit">Avísame</button>
-    <label class="acepto"><input type="checkbox" name="acepto" value="1" required><span>Acepto la <a href="/privacidad.html">política de privacidad</a> y que me aviséis por email del lanzamiento.</span></label>
+    <div>
+     <label class="f" for="email1">Tu correo electrónico</label>
+     <input id="email1" name="email" type="email" required maxlength="254" placeholder="nombre@correo.com" autocomplete="email">
+    </div>
+    <fieldset>
+     <legend>¿Para quién es?</legend>
+     <div class="opts">
+      <label class="opt"><input type="radio" name="para" value="para-mi"> Es para mí</label>
+      <label class="opt"><input type="radio" name="para" value="para-mis-padres" checked> Para mis padres</label>
+      <label class="opt"><input type="radio" name="para" value="para-los-dos"> Para los dos</label>
+     </div>
+    </fieldset>
+    <label class="acepto"><input type="checkbox" name="acepto" value="1" required><span>Acepto la <a href="/privacidad.html">política de privacidad</a> y que me aviséis por correo del lanzamiento.</span></label>
+    <button class="btn" type="submit">Apuntarme a la lista de espera</button>
    </form>
-   <p class="ok" role="status" hidden></p>
-   <div class="meta" aria-live="polite"><div class="meta-top"><span><b class="m-n">…</b> personas apuntadas</span><span class="m-o">Objetivo: 5.000</span></div><div class="barra"><i></i></div><div class="m-txt">Cargando…</div></div>
-   <div class="trust">
-    <span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Datos cifrados</span>
-    <span><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Cumple el RGPD</span>
-   </div>
-   <div class="stores">
-    <span class="store"><svg viewBox="0 0 24 24"><path d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8C6.9 7.3 5.4 8.2 4.6 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.7-1-2.7-4zM14.2 5.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>Próximamente<b>iPhone</b></span></span>
-    <span class="store"><svg viewBox="0 0 24 24"><path d="M4 3.5v17l9-8.5zM14.2 11L5.6 2.6l10.8 6.1zM16.4 9.9L19.5 11.6c.7.4.7 1 0 1.4l-3.1 1.7-2.3-2.4zM5.6 21.4l8.6-8.4 2.2 2.3z"/></svg><span>Próximamente<b>Android</b></span></span>
+   <p class="estado" role="status" hidden></p>
+   <p class="nota">Gratis y sin compromiso. Te escribiremos solo para avisarte del lanzamiento.</p>
+   <div class="stores" aria-label="Descarga (próximamente)">
+    <a class="store" href="#apuntate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.9 4.6 7.9 3.8 9.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.3-3.8zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><span class="soon">Próximamente en</span><b>App Store</b></span></a>
+    <a class="store" href="#apuntate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1zm11 8.6 2.5-2.5-11-6.3 8.5 8.8zm3.6-1.9 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.6 2.8-3.1zM6.1 22l11-6.3-2.5-2.5L6.1 22z"/></svg><span><span class="soon">Próximamente en</span><b>Google Play</b></span></a>
    </div>
   </div>
-
-  <div class="stage" id="stage">
-   <div class="halo"></div>
-   <div class="ring"></div>
-   <div class="phone" id="phone">
+  <div>
+   <div class="phone" aria-label="Ejemplo de la pantalla de la app">
     <div class="screen">
-     <span class="notch"></span>
-     <small>Martes, 9:12</small>
-     <p class="hi">Hola, Laura</p>
-     <button class="tap" id="tap" type="button">Sigo<br>vivo</button>
-     <div class="days" id="days"><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i></i><i></i></div>
-     <small id="msg">Tu hora: antes de las 10:00</small>
+     <p class="hola">Hola, Carmen</p>
+     <p class="q">¿Sigues vivo?</p>
+     <button class="tap" id="tap" type="button" aria-pressed="false">Estoy<br>bien</button>
+     <p class="msg" id="msg">Tu hora: antes de las 10:00</p>
+     <div class="circ" aria-label="Tu círculo"><span>L</span><span>M</span><span>J</span></div>
     </div>
    </div>
-   <div class="fl f1" data-d="28"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg></span><span><b>Círculo Familia</b>4 de 4 están bien hoy</span></div>
-   <div class="fl f2" data-d="-36"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Ubicación</b>Solo si no respondes</span></div>
-   <div class="fl f3" data-d="20"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Tu hora</b>Tú eliges cuándo, sin molestias</span></div>
   </div>
  </div>
 </section>
 
-<section class="band">
+<!-- 3. CÓMO FUNCIONA -->
+<section class="alt" id="como" aria-labelledby="h-como">
  <div class="wrap">
-  <h2>Para cualquiera.<br><span class="muted">De los 18 a los 90.</span></h2>
-  <div class="cards">
-   <div class="card"><svg viewBox="0 0 48 48"><path d="M8 22L24 8l16 14v18H8z"/><path class="d" d="M19 40V28h10v12"/></svg><h3>Vives solo</h3><p>Cada día alguien sabe de ti. Y si un día no respondes, se entera ese mismo día.</p></div>
-   <div class="card"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="6"/><circle cx="33" cy="17" r="5"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12"/><path class="d" d="M28 40c0-6 2-10 5-10s9 3 9 10"/></svg><h3>Tus padres</h3><p>Contestan a un WhatsApp y listo. Sin instalar nada, sin complicaciones.</p></div>
-   <div class="card"><svg viewBox="0 0 48 48"><path d="M6 40l12-20 8 12 6-8 10 16z"/><path class="d" d="M30 14a4 4 0 1 0 0-.1"/></svg><h3>Sales sin compañía</h3><p>Una ruta, correr de noche, un viaje. Pon un temporizador y, si no vuelves, avisamos.</p></div>
-   <div class="card"><svg viewBox="0 0 48 48"><path d="M24 40s-14-8-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 11-14 19-14 19z"/><path class="d" d="M14 24h6l3-5 4 9 3-4h5"/></svg><h3>Tu grupo de amigas</h3><p>Un círculo para las que viven solas, salen o tienen una primera cita. Os cuidáis entre vosotras.</p></div>
+  <div class="intro center">
+   <span class="kicker">Cómo funciona</span>
+   <h2 id="h-como">Tres pasos. Un toque al día.</h2>
+   <p class="lead">En España más de 4,4 millones de personas viven solas, y cerca de 1,8 millones tienen 65 años o más (INE). ¿Sigues vivo? está pensada para que nadie pase días sin que alguien sepa de él.</p>
+  </div>
+  <ol class="steps">
+   <li class="main">
+    <span class="tag">La forma principal</span>
+    <h3>Un toque en la app</h3>
+    <p>Cada día, a la hora que tú elijas, abres la app y pulsas un botón grande: «Estoy bien». Tardas un segundo.</p>
+   </li>
+   <li>
+    <h3>Tu círculo, tranquilo</h3>
+    <p>Las personas que tú elijas (familia, amigos, un vecino) ven que has hecho tu check-in. Sin mensajes ni llamadas de más.</p>
+   </li>
+   <li>
+    <h3>Si no respondes, avisamos</h3>
+    <p>Primero te lo recordamos a ti. Si sigues sin responder, avisamos a tu círculo por WhatsApp con tu última ubicación.</p>
+   </li>
+  </ol>
+  <div class="alt-op">
+   <p><span class="tag fam">Plan Familia</span><br><strong>¿Tus padres no quieren instalar nada?</strong> Con el plan Familia pueden hacer el check-in diario contestando un WhatsApp, sin instalar la app.</p>
   </div>
  </div>
 </section>
 
-<section class="band circ">
+<!-- 4. QUÉ PASA SI NO RESPONDES -->
+<section id="si-no-respondes" aria-labelledby="h-no">
  <div class="wrap">
-  <div class="cl">
-   <div class="ch"><b>Familia</b><span>Racha de 45 días</span></div>
-   <div class="m"><i class="g"></i><span><b>Mamá</b>Buenos días, todo bien</span><small>8:05</small></div>
-   <div class="m"><i class="g"></i><span><b>Papá</b>Saliendo a caminar</span><small>8:40</small></div>
-   <div class="m"><i class="g"></i><span><b>Laura</b>Hoy teletrabajo</span><small>9:12</small></div>
-   <div class="m"><i class="w"></i><span><b>Abuela</b>Responde por WhatsApp</span><small>Su hora: 11:00</small></div>
+  <div class="intro center">
+   <span class="kicker">Qué pasa si no respondes</span>
+   <h2 id="h-no">Paso a paso, sin sustos innecesarios</h2>
+   <p class="lead">Antes de avisar a nadie, te damos margen. Los tiempos son de ejemplo: podrás ajustarlos a tu gusto.</p>
   </div>
-  <div>
-   <h2>Tu círculo. Cada día.</h2>
-   <p class="muted">No es un botón de emergencia que se olvida en un cajón. Es un pequeño gesto diario con la gente que te importa.</p>
-   <ul class="pts">
-    <li><b>Tú eliges tu hora.</b> Nada de avisos cada hora. Si echas la siesta, no salta nada.</li>
-    <li><b>Nunca más de 24 horas sin saber de ti.</b> Primero te recordamos a ti, luego a tu círculo.</li>
-    <li><b>No te espiamos.</b> Solo dices "estoy bien". La ubicación se envía solo si no respondes.</li>
-    <li><b>Contra la soledad.</b> Un mensaje, un emoji, una racha compartida. Saber que alguien está pendiente.</li>
-   </ul>
-  </div>
+  <ol class="timeline">
+   <li><span class="t">Tu hora</span><div><h3>Recordatorio en la app</h3><p>Si a tu hora no has hecho el check-in, te llega un aviso suave al móvil.</p></div></li>
+   <li><span class="t">+30 min</span><div><h3>Segundo recordatorio</h3><p>Por si se te ha pasado. Con un toque, todo queda en orden y nadie se entera.</p></div></li>
+   <li class="alerta"><span class="t">+60 min</span><div><h3>Aviso a tu círculo</h3><p>Avisamos a tus contactos con un mensaje tranquilo y tu última ubicación conocida, para que puedan llamarte o pasar a verte.</p></div></li>
+   <li class="alerta"><span class="t">Si nadie responde</span><div><h3>Siguiente contacto y recordatorio del 112</h3><p>Si nadie de tu círculo confirma que se encarga, avisamos al siguiente contacto y le recordamos que, si hay una emergencia, llame al 112.</p></div></li>
+  </ol>
  </div>
 </section>
 
-<section class="band safe">
+<!-- 5. REGÁLASELO A TUS PADRES -->
+<section class="alt" id="padres" aria-labelledby="h-padres">
  <div class="wrap">
-  <div>
-   <h2>Tu seguridad, en serio.</h2>
-   <p class="muted">Una app que sabe dónde estás tiene que ganarse tu confianza. Por eso la hemos pensado desde el primer día con las reglas europeas.</p>
-  </div>
-  <div class="list">
-   <div><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><h3>Tu ubicación es tuya</h3><p>Solo se envía a tus contactos cuando no respondes. Nunca la vendemos.</p></span></div>
-   <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><h3>Datos en Europa</h3><p>Servidores en la Unión Europea y cumplimiento del RGPD.</p></span></div>
-   <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><h3>Recordatorio antes de avisar</h3><p>Si se te olvida pulsar, te avisamos primero a ti. Nada de sustos innecesarios.</p></span></div>
-   <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><h3>En una emergencia, el 112</h3><p>No sustituimos a los servicios de emergencia. Hacemos que alguien de confianza se entere antes.</p></span></div>
-  </div>
- </div>
-</section>
-
-<section class="band">
- <div class="wrap">
-  <h2>Empieza gratis.</h2>
-  <div class="plans">
-   <div class="plan">
-    <h3>Básico</h3>
-    <p class="price">0 €</p>
-    <p class="sub muted">Para siempre</p>
-    <ul><li>Check-in diario a tu hora</li><li>1 círculo de hasta 5 personas</li><li>Aviso por WhatsApp</li></ul>
+  <div class="gift">
+   <div>
+    <span class="kicker">Para hijos e hijas</span>
+    <h2 id="h-padres">Regálaselo a tus padres</h2>
+    <p class="lead">Tú lo preparas, ellos casi ni lo notan, y tú ganas tranquilidad.</p>
+    <ul class="checks">
+     <li><span><strong>Se configura en 2 minutos.</strong> Lo dejas listo tú desde tu móvil.</span></li>
+     <li><span><strong>Tus padres solo contestan un WhatsApp al día.</strong> Sin instalar nada (plan Familia).</span></li>
+     <li><span><strong>Tú recibes la tranquilidad.</strong> Y si un día no contestan, te avisamos.</span></li>
+    </ul>
+    <a class="btn" href="#apuntate" data-para="para-mis-padres">Quiero que mis padres lo usen</a>
    </div>
-   <div class="plan top">
-    <span class="tag">3 meses gratis</span>
-    <h3>Premium</h3>
-    <p class="price">3,99 € <small>/mes</small></p>
-    <p class="sub muted">Después de los 3 meses. Cancela cuando quieras.</p>
-    <ul><li>Círculos ilimitados</li><li>Ubicación en el aviso</li><li>Aviso por SMS y llamada</li><li>Modos cita, ruta y viaje</li></ul>
-   </div>
-   <div class="plan">
-    <h3>Familia</h3>
-    <p class="price">7,99 € <small>/mes</small></p>
-    <p class="sub muted">Hasta 4 personas</p>
-    <ul><li>Todo lo de Premium</li><li>Ves de un vistazo que todos están bien</li><li>Check-in por WhatsApp, sin app</li></ul>
+   <div class="wa" aria-label="Ejemplo de check-in por WhatsApp">
+    <p class="h">¿Sigues vivo? · WhatsApp</p>
+    <p class="bub in">Buenos días, Pepe ☀️ ¿Todo bien hoy? Responde «Sí» para que tu familia lo sepa.<small>10:00</small></p>
+    <p class="bub out">Sí<small>10:04 ✓✓</small></p>
+    <p class="bub in">¡Perfecto! Ya les hemos dicho que estás bien. Hasta mañana 💚<small>10:04</small></p>
    </div>
   </div>
  </div>
 </section>
 
-<section class="band faq">
+<!-- 6. CASOS DE USO -->
+<section id="casos" aria-labelledby="h-casos">
  <div class="wrap">
-  <h2>Preguntas</h2>
-  <div>
-   <details><summary>¿Cuándo sale la app?</summary><p>Estamos preparando la versión para iPhone y Android. Apúntate y te avisamos el primero.</p></details>
-   <details><summary>¿Y si un día se me olvida pulsar?</summary><p>Antes de avisar a nadie te mandamos un recordatorio. Si respondes, no pasa nada.</p></details>
-   <details><summary>¿Mis padres tienen que instalar algo?</summary><p>No. Con el plan Familia pueden hacer el check-in contestando a un mensaje de WhatsApp.</p></details>
-   <details><summary>¿Es un servicio de emergencias?</summary><p>No. Avisamos a tus contactos de confianza. En una emergencia, llama siempre al 112.</p></details>
+  <div class="intro center">
+   <span class="kicker">También para ti</span>
+   <h2 id="h-casos">Para cualquier momento en que conviene que alguien lo sepa</h2>
+  </div>
+  <div class="cards c3">
+   <div class="card"><div class="ico" aria-hidden="true">🏠</div><h3>Vives solo</h3><p>Si un día te pasa algo en casa, alguien lo sabrá ese mismo día, no al cabo de una semana.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">🌙</div><h3>Sales de noche</h3><p>Pon una hora de vuelta. Si no confirmas que has llegado, tus amigos se enteran.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">💬</div><h3>Primera cita</h3><p>Modo cita: una amiga sabrá dónde estás y recibirá un aviso si no le confirmas que todo va bien.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">🥾</div><h3>Rutas y deporte</h3><p>Modo ruta: dices cuándo vuelves de la montaña o de correr y, si no confirmas, avisamos.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">✈️</div><h3>Viajes</h3><p>Modo viaje: marcas tu hora de llegada y tu círculo sabrá si has llegado bien.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">👵</div><h3>Padres mayores</h3><p>El uso principal: un toque o un WhatsApp al día, y toda la familia tranquila.</p></div>
   </div>
  </div>
 </section>
 
-<section class="band end" id="apuntate">
+<!-- 7. FUNCIONES -->
+<section class="alt" id="funciones" aria-labelledby="h-func">
  <div class="wrap">
-  <h2>Sé de los primeros en tenerla.</h2>
-  <p class="muted" style="margin-inline:auto">Los primeros de la lista tendrán 3 meses de Premium gratis.</p>
-  <form class="reg" method="POST" action="/api/registro" data-origen="final">
+  <div class="intro center">
+   <span class="kicker">Funciones</span>
+   <h2 id="h-func">Sencilla por fuera, completa por dentro</h2>
+  </div>
+  <div class="cards c3">
+   <div class="card"><h3>Check-in de un toque</h3><p>Un botón grande y claro. Pensado para que cualquiera lo use sin ayuda.</p></div>
+   <div class="card"><h3>Tu hora, tus reglas</h3><p>Eliges a qué hora haces el check-in y cuánto margen quieres antes de que avisemos.</p></div>
+   <div class="card"><h3>Círculos de confianza</h3><p>Familia, amigos, vecinos. Tú decides quién recibe el aviso y en qué orden.</p></div>
+   <div class="card"><h3>Avisos por WhatsApp, SMS y llamada</h3><p>WhatsApp en todos los planes. SMS y llamada en los planes de pago. Solo si no respondes.</p></div>
+   <div class="card"><h3>Modos cita, ruta y viaje</h3><p>Temporizadores para momentos concretos: si no confirmas a tiempo, avisamos.</p></div>
+   <div class="card"><h3>Pausa cuando lo necesites</h3><p>Vacaciones, un ingreso, un viaje: pausas los avisos y los reactivas cuando quieras.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8. SEGURIDAD Y PRIVACIDAD -->
+<section id="privacidad" aria-labelledby="h-priv">
+ <div class="wrap">
+  <div class="intro center">
+   <span class="kicker">Seguridad y privacidad</span>
+   <h2 id="h-priv">Tu ubicación es tuya</h2>
+   <p class="lead">Así estamos construyendo ¿Sigues vivo?</p>
+  </div>
+  <div class="cards c3">
+   <div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Ubicación solo si hay alerta</h3><p>Nadie ve dónde estás en el día a día. Tu última ubicación solo se comparte si no respondes.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">🇪🇺</div><h3>Datos en la UE</h3><p>Guardaremos tus datos en servidores de la Unión Europea y cumpliendo el RGPD.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">🔒</div><h3>Cifrado</h3><p>Las comunicaciones y los datos irán cifrados.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">🚫</div><h3>Nunca vendemos datos</h3><p>No vendemos ni cedemos tus datos a nadie para publicidad.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">🚑</div><h3>No sustituye al 112</h3><p>¿Sigues vivo? avisa a tu gente. Si hay una emergencia, llama siempre al 112.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true">🙋</div><h3>Tú tienes el control</h3><p>Puedes ver, cambiar o borrar tus datos cuando quieras. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- TESTIMONIOS: oculto hasta tener opiniones reales. Para activarlo, quita "hidden" y añade cada opinión como un <figure class="card">. No inventar testimonios. -->
+<section class="alt" id="opiniones" aria-labelledby="h-op" hidden>
+ <div class="wrap">
+  <div class="intro center"><span class="kicker">Opiniones</span><h2 id="h-op">Lo que dicen quienes ya la usan</h2></div>
+  <div class="cards c3">
+   <!-- <figure class="card"><blockquote><p>«Texto real»</p></blockquote><figcaption>Nombre, ciudad</figcaption></figure> -->
+  </div>
+ </div>
+</section>
+
+<!-- 9. PRECIOS -->
+<section class="alt" id="precios" aria-labelledby="h-precios">
+ <div class="wrap">
+  <div class="intro center">
+   <span class="kicker">Precios</span>
+   <h2 id="h-precios">Empieza gratis. Para siempre.</h2>
+  </div>
+  <div class="plans" id="planes"></div>
+  <p class="oferta" id="oferta"></p>
+ </div>
+</section>
+
+<!-- 10. PREGUNTAS FRECUENTES -->
+<section id="faq" aria-labelledby="h-faq">
+ <div class="wrap">
+  <div class="intro center">
+   <span class="kicker">Preguntas frecuentes</span>
+   <h2 id="h-faq">Lo que más nos preguntan</h2>
+  </div>
+  <div class="faq">
+   <details><summary>¿Mis padres necesitan instalar la app?</summary><div><p>No, si tenéis el plan Familia: pueden hacer el check-in diario contestando un WhatsApp. En los demás planes, el check-in se hace con un toque dentro de la app.</p></div></details>
+   <details><summary>¿Qué pasa si me quedo sin batería o sin cobertura?</summary><div><p>Si no haces el check-in a tu hora, el sistema sigue el proceso normal: recordatorios y, después, aviso a tu círculo con tu última ubicación conocida. Por eso el mensaje que recibe tu familia es tranquilo y les sugiere llamarte primero. Si sabes que vas a estar sin cobertura, puedes pausar los avisos o usar el modo viaje o ruta.</p></div></details>
+   <details><summary>¿Puedo pausar los avisos (vacaciones, hospital, viaje)?</summary><div><p>Sí. Podrás pausarlos durante el tiempo que quieras y reactivarlos cuando vuelvas. Tu círculo verá que están en pausa, para que no se preocupe.</p></div></details>
+   <details><summary>¿Qué pasa si me olvido un día? ¿Se asusta mi familia por nada?</summary><div><p>Antes de avisar a nadie, te enviamos dos recordatorios. Con un toque todo queda en orden. Y si al final avisamos, el mensaje es calmado: les dice que no has hecho tu check-in y les sugiere llamarte. Puedes ajustar los tiempos para tener más margen.</p></div></details>
+   <details><summary>¿Mi familia puede ver dónde estoy todo el rato?</summary><div><p>No. Tu ubicación solo se comparte si no respondes y saltan los avisos. En el día a día tu círculo solo ve si has hecho tu check-in.</p></div></details>
+   <details><summary>¿Qué datos guardáis y dónde?</summary><div><p>Solo lo necesario para que funcione: tu nombre, tus contactos de confianza, tu horario de check-in y, únicamente cuando salta un aviso, tu última ubicación. Los guardaremos cifrados en servidores de la Unión Europea, cumpliendo el RGPD. Nunca vendemos tus datos. Más información en la <a href="/privacidad.html">política de privacidad</a>.</p></div></details>
+   <details><summary>¿Sustituye a la teleasistencia o al 112?</summary><div><p>No. Es un complemento. ¿Sigues vivo? avisa a las personas que tú elijas. Ante cualquier emergencia, llama siempre al 112.</p></div></details>
+   <details><summary>¿En qué se diferencia de la teleasistencia municipal o de Cruz Roja?</summary><div><p>La teleasistencia suele funcionar con un pulsador o un aparato en casa conectado a una central de atención, y se gestiona a través de servicios sociales o de una entidad. ¿Sigues vivo? es más sencilla: un check-in diario desde el móvil (o por WhatsApp con el plan Familia) y, si no llega, avisamos a tu propia gente. No hay central de atención. Se pueden usar las dos a la vez.</p></div></details>
+   <details><summary>¿Cómo cancelo la suscripción?</summary><div><p>Cuando quieras, desde los ajustes de suscripciones de tu móvil (App Store o Google Play). Sin permanencia. Al cancelar, pasas al plan Básico gratuito.</p></div></details>
+   <details><summary>¿Cuándo sale la app?</summary><div><p>Estamos preparando la versión para iPhone y Android. Apúntate a la lista de espera y te avisaremos por correo el día del lanzamiento.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<!-- 11. LLAMAMIENTO FINAL -->
+<section class="final" aria-labelledby="h-final">
+ <div class="wrap">
+  <div class="box">
+   <div class="center">
+    <h2 id="h-final">Que nadie pase días sin que alguien sepa de él</h2>
+    <p class="lead">Apúntate a la lista de espera y te avisamos el día del lanzamiento.</p>
+   </div>
+   <form class="reg" method="POST" action="/api/registro" aria-label="Lista de espera (final)">
     <input type="hidden" name="origen" value="final">
     <p hidden><label>No rellenar: <input name="web" tabindex="-1" autocomplete="off"></label></p>
-    <input id="email2" name="email" type="email" required maxlength="254" placeholder="Tu email" aria-label="Tu email" autocomplete="email">
-    <select id="para2" name="para" aria-label="¿Para quién?"><option value="para-mi">Es para mí</option><option value="para-mis-padres">Es para mis padres</option><option value="para-los-dos">Para los dos</option></select>
-    <button class="btn" type="submit">Avísame cuando salga</button>
-    <label class="acepto"><input type="checkbox" name="acepto" value="1" required><span>Acepto la <a href="/privacidad.html">política de privacidad</a> y que me aviséis por email del lanzamiento.</span></label>
+    <div>
+     <label class="f" for="email2">Tu correo electrónico</label>
+     <input id="email2" name="email" type="email" required maxlength="254" placeholder="nombre@correo.com" autocomplete="email">
+    </div>
+    <fieldset>
+     <legend>¿Para quién es?</legend>
+     <div class="opts">
+      <label class="opt"><input type="radio" name="para" value="para-mi"> Es para mí</label>
+      <label class="opt"><input type="radio" name="para" value="para-mis-padres" checked> Para mis padres</label>
+      <label class="opt"><input type="radio" name="para" value="para-los-dos"> Para los dos</label>
+     </div>
+    </fieldset>
+    <label class="acepto"><input type="checkbox" name="acepto" value="1" required><span>Acepto la <a href="/privacidad.html">política de privacidad</a> y que me aviséis por correo del lanzamiento.</span></label>
+    <button class="btn" type="submit">Apuntarme a la lista de espera</button>
    </form>
-   <p class="ok" role="status" hidden></p>
-   <div class="meta" aria-live="polite"><div class="meta-top"><span><b class="m-n">…</b> personas apuntadas</span><span class="m-o">Objetivo: 5.000</span></div><div class="barra"><i></i></div><div class="m-txt">Cargando…</div></div>
+   <p class="estado" role="status" hidden></p>
+  </div>
  </div>
 </section>
 
-<footer><span>¿Sigues vivo? · Hecha en España · <a href="/privacidad.html">Privacidad</a></span><span>Síguenos: @siguesvivo.app en TikTok, Instagram y Facebook</span></footer>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#"><img src="perfil.png" alt="" width="40" height="40">¿Sigues vivo?</a>
+  <span>Hecha en España · <a href="/privacidad.html">Política de privacidad</a></span>
+ </div>
+</footer>
 
 <script>
-{
- const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
- const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+/* ==== PRECIOS: cambia aquí los planes y la oferta ==== */
+const PLANES = [
+ { nombre: 'Básico', precio: '0 €', periodo: '', para: 'Para empezar', incluye: [
+   'Check-in diario en la app',
+   '1 círculo de hasta 5 contactos',
+   'Aviso por WhatsApp si no respondes' ] },
+ { nombre: 'Premium', precio: '3,99 €', periodo: '/mes', para: 'Para ti', destacado: true, etiqueta: 'El más completo', incluye: [
+   'Todo lo de Básico',
+   'Varios círculos',
+   'Tu ubicación en el aviso',
+   'Aviso también por SMS y llamada',
+   'Modos cita, ruta y viaje' ] },
+ { nombre: 'Familia', precio: '7,99 €', periodo: '/mes', para: 'Para cuidar de tus padres', incluye: [
+   'Todo lo de Premium para hasta 4 personas protegidas',
+   'Check-in diario por WhatsApp para los familiares que no quieran instalar la app' ] },
+];
+const OFERTA = 'Los primeros en apuntarse tendrán 3 meses de Premium gratis';
+/* ==================================================== */
 
- // lista de espera real + contador
- const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
- const pintar = (total, objetivo) => {
-  const falta = Math.max(0, objetivo - total);
-  for (const m of document.querySelectorAll('.meta')) {
-   m.querySelector('.m-n').textContent = fmt(total);
-   m.querySelector('.m-o').textContent = 'Objetivo: ' + fmt(objetivo);
-   m.querySelector('.barra i').style.width = Math.max(1.5, Math.min(100, total / objetivo * 100)) + '%';
-   m.querySelector('.m-txt').innerHTML = falta ? `Faltan <b>${fmt(falta)}</b> para llegar a ${fmt(objetivo)}.` + (total < 100 ? ' Acabamos de abrir: sé de los primeros.' : '') : '¡Lo hemos conseguido! Gracias a todos.';
-  }
- };
- const cargar = () => fetch('/api/contador').then(r => r.ok ? r.json() : Promise.reject()).then(d => pintar(d.total, d.objetivo)).catch(() => {
-  for (const m of document.querySelectorAll('.meta')) m.hidden = true;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('planes').innerHTML = PLANES.map(p => `
+ <div class="plan${p.destacado ? ' dest' : ''}">
+  ${p.etiqueta ? `<span class="badge">${esc(p.etiqueta)}</span>` : ''}
+  <h3>${esc(p.nombre)}</h3>
+  <p class="price">${esc(p.precio)}<small>${esc(p.periodo)}</small></p>
+  <p class="for">${esc(p.para)}</p>
+  <ul>${p.incluye.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+  <a class="btn${p.destacado ? '' : ' sec'}" href="#apuntate">Apuntarme</a>
+ </div>`).join('');
+document.getElementById('oferta').textContent = OFERTA;
+
+/* lista de espera */
+for (const f of document.querySelectorAll('form.reg')) {
+ f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const st = f.nextElementSibling, btn = f.querySelector('button');
+  btn.disabled = true; st.hidden = false; st.classList.remove('err'); st.textContent = 'Apuntándote…';
+  try {
+   const r = await fetch('/api/registro', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
+   const d = await r.json();
+   if (!r.ok) throw new Error(d.error || 'Algo ha fallado. Inténtalo de nuevo.');
+   st.textContent = d.nuevo ? '¡Ya estás dentro! Te avisaremos por correo el día del lanzamiento.' : 'Ya estabas en la lista. Te avisaremos el día del lanzamiento.';
+   f.reset();
+  } catch (err) {
+   st.classList.add('err');
+   st.textContent = err.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo de nuevo.' : err.message;
+  } finally { btn.disabled = false; }
  });
- cargar(); setInterval(cargar, 60000);
-
- for (const f of document.querySelectorAll('form.reg')) {
-  f.addEventListener('submit', async e => {
-   e.preventDefault();
-   const ok = f.nextElementSibling, btn = f.querySelector('button');
-   btn.disabled = true; ok.hidden = false; ok.classList.remove('err'); ok.textContent = 'Apuntándote…';
-   try {
-    const r = await fetch('/api/registro', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Algo ha fallado');
-    pintar(d.total, d.objetivo);
-    ok.textContent = d.nuevo ? `¡Dentro! Eres la persona nº ${fmt(d.total)}. Te avisaremos por email el día que salga, con tus 3 meses de Premium gratis.` : 'Ya estabas en la lista. Te avisaremos el día que salga.';
-    f.reset();
-   } catch (err) {
-    ok.classList.add('err'); ok.textContent = err.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo de nuevo.' : err.message;
-   } finally { btn.disabled = false; }
-  });
- }
-
- const tap = document.getElementById('tap');
- const msg = document.getElementById('msg');
- const day = document.querySelectorAll('#days i')[5];
- tap.addEventListener('click', () => {
-  const done = tap.classList.toggle('done');
-  tap.innerHTML = done ? 'Hecho<br>hasta mañana' : 'Sigo<br>vivo';
-  msg.textContent = done ? 'Tu círculo ya sabe que estás bien' : 'Tu hora: antes de las 10:00';
-  day.className = done ? 'n' : '';
- });
-
- // entrada escalonada
- if (!still) {
-  const groups = [
-   document.querySelectorAll('.hero .wrap > div:first-child > *'),
-   document.querySelectorAll('.hero .stage'),
-  ];
-  let i = 0;
-  for (const g of groups) for (const el of g) { el.classList.add('rv'); el.style.setProperty('--i', i++); }
- }
-
- if (!still && fine) {
-  const spot = document.querySelector('.spot');
-  const cur = document.querySelector('.cur');
-  let mx = innerWidth / 2, my = innerHeight * .3, sx = mx, sy = my, cx = mx, cy = my;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.classList.add('on'); }, { passive: true });
-  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
-  const loop = () => {
-   sx += (mx - sx) * .04; sy += (my - sy) * .04;
-   cx += (mx - cx) * .18; cy += (my - cy) * .18;
-   spot.style.transform = `translate3d(${sx}px,${sy}px,0)`;
-   cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-   requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-  for (const el of document.querySelectorAll('a,button,input,select,summary,.card,.plan,.store')) {
-   el.addEventListener('pointerenter', () => cur.classList.add('big'));
-   el.addEventListener('pointerleave', () => cur.classList.remove('big'));
-  }
-
-  const stage = document.getElementById('stage');
-  const phone = document.getElementById('phone');
-  const fls = stage.querySelectorAll('.fl');
-  stage.addEventListener('pointermove', e => {
-   const r = stage.getBoundingClientRect();
-   const x = (e.clientX - r.left) / r.width - .5;
-   const y = (e.clientY - r.top) / r.height - .5;
-   phone.style.setProperty('--ry', (x * 10) + 'deg');
-   phone.style.setProperty('--rx', (-y * 8) + 'deg');
-   for (const f of fls) {
-    const d = +f.dataset.d * .5;
-    f.style.setProperty('--x', (x * d) + 'px');
-    f.style.setProperty('--y', (y * d) + 'px');
-   }
-  });
-  stage.addEventListener('pointerleave', () => {
-   phone.style.setProperty('--ry', '0deg');
-   phone.style.setProperty('--rx', '0deg');
-   for (const f of fls) { f.style.setProperty('--x', '0px'); f.style.setProperty('--y', '0px'); }
-  });
-
-  for (const c of document.querySelectorAll('.card,.plan')) {
-   c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-   });
-  }
- }
 }
+
+/* botón «Quiero que mis padres lo usen»: marca «Para mis padres» y lleva al formulario */
+for (const a of document.querySelectorAll('a[data-para]')) {
+ a.addEventListener('click', () => {
+  const r = document.querySelector(`#apuntate input[name=para][value="${a.dataset.para}"]`);
+  if (r) r.checked = true;
+  setTimeout(() => document.getElementById('email1').focus({ preventScroll: true }), 400);
+ });
+}
+
+/* móvil de muestra: el botón se puede pulsar */
+const tap = document.getElementById('tap'), msg = document.getElementById('msg');
+tap.addEventListener('click', () => {
+ const done = tap.classList.toggle('done');
+ tap.setAttribute('aria-pressed', done);
+ tap.innerHTML = done ? 'Hecho ✓' : 'Estoy<br>bien';
+ msg.textContent = done ? 'Tu círculo ya sabe que estás bien. ¡Hasta mañana!' : 'Tu hora: antes de las 10:00';
+});
 </script>
 </body>
 </html>
