@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · ¿Sigues vivo?</title>
+<style>
+:root{--rojo:#e0201b;--tinta:#16161a;--gris:#6b6b75;--linea:#ececf0;--fondo:#f6f6f8;--verde:#14a05a;--azul:#1f5cff}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--tinta)}
+header{background:var(--rojo);color:#fff;padding:22px 18px 26px}
+header .t{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+header .t small{font-weight:500;opacity:.85;font-size:13px;margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.k{background:rgba(255,255,255,.14);border-radius:14px;padding:12px}
+.k b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.k span{font-size:12.5px;opacity:.9}
+.barra{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:16px;overflow:hidden}
+.barra i{display:block;height:100%;background:#fff;width:0;transition:width .6s}
+.bt{font-size:13px;margin-top:6px;opacity:.95}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);margin-bottom:10px}
+.prox b{font-size:19px}
+.prox .cd{color:var(--rojo);font-weight:700}
+.dia{margin-top:14px}
+.dia h3{font-size:14px;color:var(--gris);font-weight:600;margin-bottom:6px}
+.dia.hoy h3{color:var(--rojo)}
+.post{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}
+.dia .post:first-of-type{border-top:0}
+.hora{font-variant-numeric:tabular-nums;font-weight:700;width:48px;flex:none}
+.tit{flex:1;min-width:0}
+.tit small{display:block;color:var(--gris);font-size:12.5px}
+.est{font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.publicado{background:#e6f6ee;color:var(--verde)}
+.programado{background:#e9efff;color:var(--azul)}
+.pendiente{background:#fff2e5;color:#c25e00}
+.leyenda{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--gris)}
+footer{text-align:center;color:var(--gris);font-size:12.5px;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="t">¿Sigues vivo? · Panel <small id="act">Actualizando…</small></div>
+  <div class="kpis">
+    <div class="k"><b id="n">–</b><span>apuntados</span></div>
+    <div class="k"><b id="f">–</b><span>faltan para 5.000</span></div>
+    <div class="k"><b id="pub">–</b><span>vídeos publicados</span></div>
+  </div>
+  <div class="barra"><i id="bar"></i></div>
+  <div class="bt" id="bt">Objetivo: 5.000 personas en la lista de espera</div>
+</header>
+<main>
+  <section class="card prox"><h2>Próximo vídeo</h2><div id="prox">–</div></section>
+  <section class="card">
+    <h2>Calendario</h2>
+    <div class="leyenda"><span class="est publicado">Publicado</span><span class="est programado">Programado</span><span class="est pendiente">Por programar</span></div>
+    <div id="cal"></div>
+  </section>
+  <footer>Se publica en TikTok, Instagram y Facebook · Horas de España<br>Esta página solo informa: no cambia nada.</footer>
+</main>
+<script>
+// [fecha, hora, título, programado (true) o por programar (false)]
+const POSTS = [
+ ["2026-12-16","13:30","Día 1 creando una app",true],
+ ["2026-12-16","20:30","¿Cuántos días tardarían?",true],
+ ["2026-12-17","13:30","La app nº 1 de China",true],
+ ["2026-12-17","20:30","Deja de llamar a tu madre con miedo",true],
+ ["2026-12-18","13:30","Así funciona en 15 segundos",true],
+ ["2026-12-18","20:30","Primera cita",true],
+ ["2026-12-19","12:30","¿Y si no tengo a nadie?",true],
+ ["2026-12-19","20:30","Qué pasa si no tocas el botón",true],
+ ["2026-12-20","12:30","POV: te independizas",true],
+ ["2026-12-20","20:30","¿Quién pasa las fiestas solo?",true],
+ ["2026-12-21","13:30","¿Por qué se llama así?",true],
+ ["2026-12-21","20:30","Si viajas solo, haz esto",true],
+ ["2026-12-22","13:30","Día 7 creando una app",true],
+ ["2026-12-22","20:30","Mi abuela contra la tecnología",true],
+ ["2026-12-23","13:30","Cosas de quien vive solo",true],
+ ["2026-12-23","20:30","Haz esto en Nochebuena",true],
+ ["2026-12-24","13:00","Llámala",true],
+ ["2026-12-24","20:30","Si esta noche cenas solo…",true],
+];
+const OBJ = 5000, fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const cuando = (f, h) => new Date(f + "T" + h + ":00+01:00");
+function estado(p, ahora){ const t = cuando(p[0], p[1]); return t <= ahora ? (p[3] ? "publicado" : "pendiente") : (p[3] ? "programado" : "pendiente"); }
+const nombre = {publicado:"Publicado", programado:"Programado", pendiente:"Por programar"};
+function pintar(){
+  const ahora = new Date(), hoy = ahora.toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
+  let html = "", dia = "", pub = 0, prox = null;
+  for (const p of POSTS){
+    const e = estado(p, ahora); if (e === "publicado") pub++;
+    if (!prox && cuando(p[0], p[1]) > ahora) prox = p;
+    if (p[0] !== dia){ if (dia) html += "</div>"; dia = p[0];
+      const d = new Date(p[0] + "T12:00:00+01:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Madrid"});
+      html += `<div class="dia${p[0]===hoy?" hoy":""}"><h3>${p[0]===hoy?"Hoy · ":""}${d.charAt(0).toUpperCase()+d.slice(1)}</h3>`; }
+    html += `<div class="post"><span class="hora">${p[1]}</span><span class="tit">${p[2]}</span><span class="est ${e}">${nombre[e]}</span></div>`;
+  }
+  document.getElementById("cal").innerHTML = html + "</div>";
+  document.getElementById("pub").textContent = pub + "/" + POSTS.length;
+  if (prox){ const ms = cuando(prox[0], prox[1]) - ahora, h = Math.floor(ms/36e5), m = Math.floor(ms%36e5/6e4);
+    document.getElementById("prox").innerHTML = `<b>${prox[2]}</b><br>${new Date(prox[0]+"T12:00:00+01:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})} a las ${prox[1]} · <span class="cd">en ${h>=24?Math.floor(h/24)+" d "+(h%24)+" h":h+" h "+m+" min"}</span>${prox[3]?"":" · <span class='est pendiente'>Por programar</span>"}`;
+  } else document.getElementById("prox").textContent = "No hay más vídeos en el calendario.";
+}
+async function contador(){
+  try{ const r = await fetch("/api/contador",{cache:"no-store"}); const j = await r.json();
+    const n = j.total|0, o = j.objetivo || OBJ;
+    document.getElementById("n").textContent = fmt(n);
+    document.getElementById("f").textContent = fmt(Math.max(0, o - n));
+    document.getElementById("bar").style.width = Math.min(100, n / o * 100) + "%";
+    document.getElementById("bt").textContent = `${(n/o*100).toLocaleString("es-ES",{maximumFractionDigits:1})} % del objetivo de ${fmt(o)} personas`;
+    document.getElementById("act").textContent = "Actualizado " + new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){ document.getElementById("act").textContent = "Sin conexión con la web"; }
+}
+pintar(); contador(); setInterval(()=>{pintar();contador();}, 60000);
+</script>
+</body>
+</html>
