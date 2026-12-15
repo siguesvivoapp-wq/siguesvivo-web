@@ -6,24 +6,23 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Panel · ¿Sigues vivo?</title>
 <style>
-:root{--bg:#f6f3f2;--card:#fff;--ink:#1f1a1a;--mute:#6f6766;--line:#ebe2e0;--brand:#e0453a;--brand2:#5a1611;--yel:#ffd24a;--ok:#1f9d55;--bad:#d64545;--chip:#ffe9e6;--chipink:#9a2a20}
-@media (prefers-color-scheme:dark){:root{--bg:#171212;--card:#221b1b;--ink:#f6efee;--mute:#b0a5a3;--line:#362b2a;--chip:#47231f;--chipink:#ffd0c9}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:18px 16px}
+:root{--bg:#fffaf7;--card:#fff;--ink:#1a1414;--mute:#4d4545;--line:#e7dcd8;--brand:#c41a15;--brand2:#9e130f;--yel:#ffd24a;--ok:#0f7a43;--bad:#c41a15;--chip:#fdeeea;--chipink:#9e130f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:rgba(255,250,247,.97);border-bottom:1px solid var(--line);padding:12px 16px;position:sticky;top:0;z-index:3}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 header .wrap{display:flex;align-items:center;gap:14px;padding:0}
-.logo{width:56px;height:56px;border-radius:50%;border:3px solid var(--yel);background:#fff;display:grid;place-items:center;flex:none}
-.logo i{width:22px;height:22px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.25)}
-header h1{margin:0;font-size:22px;font-weight:900}header h1 span{color:var(--yel)}
-header p{margin:0;opacity:.85;font-size:13px}
+.logo{width:48px;height:48px;border-radius:50%;flex:none}
+.webbtn{margin-left:auto;display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+header h1{margin:0;font-size:22px;font-weight:800;color:var(--ink)}
+header p{margin:0;color:var(--mute);font-size:15px}
 button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
 nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
-nav button{background:var(--card);color:var(--ink);border:1px solid var(--line)}nav button.on{background:var(--ink);color:var(--bg)}
+nav button{min-height:48px;font-size:17px;background:var(--card);color:var(--ink);border:1px solid var(--line)}nav button.on{background:var(--ink);color:var(--bg)}
 section{display:none}section.on{display:block}
 h2{font-size:18px;margin:8px 0 12px}.hint{color:var(--mute);font-size:13px;margin:-6px 0 12px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font-size:28px;font-weight:900;line-height:1.1}.kpi span{font-size:12px;color:var(--mute)}
+.kpi b{display:block;font-size:32px;font-weight:800;line-height:1.1}.kpi span{font-size:15px;color:var(--mute)}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--brand);width:0}
 .next{background:var(--card);border:2px solid var(--brand);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
 .next img{width:70px;border-radius:8px;aspect-ratio:9/16;object-fit:cover}
@@ -32,10 +31,10 @@ h2{font-size:18px;margin:8px 0 12px}.hint{color:var(--mute);font-size:13px;margi
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#0d0b0b}
 .card .b{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:14px;margin:0}.tag{font-size:12px;color:var(--mute)}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--line);width:max-content}
+.card h3{font-size:17px;margin:0}.tag{font-size:15px;color:var(--mute)}
+.pill{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--line);width:max-content}
 .pill.ok{background:#d6f5e3;color:#11643a}.pill.wait{background:#fff1c2;color:#7a5b00}.pill.busy{background:#e3e9ff;color:#2a3f99}
-.nets{display:flex;gap:4px;flex-wrap:wrap}.nets span{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--mute)}
+.nets{display:flex;gap:4px;flex-wrap:wrap}.nets span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--mute)}
 .cal-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .cal-head h3{flex:1;margin:0;font-size:17px;min-width:140px}
 .iconbtn{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 12px}
@@ -51,7 +50,7 @@ h2{font-size:18px;margin:8px 0 12px}.hint{color:var(--mute);font-size:13px;margi
 .wday.today{border-color:var(--brand);border-width:2px}
 .wday .dn{width:46px;text-align:center;color:var(--mute);font-size:12px}.wday .dn b{display:block;font-size:20px;color:var(--ink)}
 .wday .its{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.none{color:var(--mute);padding-top:8px}
-.vchip{display:flex;min-width:0;gap:6px;align-items:center;background:var(--chip);color:var(--chipink);font-weight:600;font-size:13px;padding:6px 9px;border-radius:8px}
+.vchip{display:flex;min-width:0;gap:6px;align-items:center;background:var(--chip);color:var(--chipink);font-weight:600;font-size:15px;padding:6px 9px;border-radius:8px}
 .vchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vchip.past{background:#d6f5e3;color:#11643a}
 .vchip img{width:22px;height:39px;object-fit:cover;border-radius:4px;flex:none}
 .cal .vchip{font-size:11px;padding:3px 5px}.cal .vchip img{display:none}
@@ -67,8 +66,9 @@ footer{color:var(--mute);font-size:12px;padding:30px 16px;text-align:center}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="logo"><i></i></div>
-  <div><h1>¿SIGUES <span>VIVO?</span></h1><p>Panel de lanzamiento · Solo informa, no cambia nada.</p></div>
+  <img class="logo" src="/perfil.png" alt="">
+  <div><h1>¿Sigues vivo?</h1><p>Panel de lanzamiento · Solo informa</p></div>
+  <a class="webbtn" href="/" target="_blank" rel="noopener">Ver la web</a>
 </div></header>
 <div class="wrap">
 <nav>
@@ -111,9 +111,10 @@ footer{color:var(--mute);font-size:12px;padding:30px 16px;text-align:center}
 <section id="cuentas">
   <h2>Cuentas y enlaces</h2>
   <div class="list">
-    <div><b>Web y lista de espera</b><br><a href="https://siguesvivo-web.pages.dev" target="_blank" rel="noopener">siguesvivo-web.pages.dev</a></div>
+    <div><b>Web y lista de espera</b><br><a href="/" target="_blank" rel="noopener">siguesvivo-web.pages.dev</a><br><span class="tag">Dirigida a hijos con padres mayores que viven solos. Formulario: correo + «para mí / mis padres / los dos».</span></div>
+    <div><b>Precios</b><br><span class="tag">Básico 0 € (5 contactos) · Premium 3,99 €/mes · Familia 7,99 €/mes (4 personas protegidas + check-in por WhatsApp). Los primeros en apuntarse: 3 meses de Premium gratis.</span></div>
     <div><b>TikTok · Instagram · Facebook</b><br><span class="tag">Las publicaciones se programan con vidIQ. El enlace de la bio se pone a mano desde cada app.</span></div>
-    <div><b>Ritmo</b><br><span class="tag">Mínimo 2 y máximo 3 vídeos al día.</span></div>
+    <div><b>Ritmo</b><br><span class="tag">Mínimo 2 y máximo 3 vídeos al día. Hashtags: 5 por vídeo en TikTok e Instagram, 3 en Facebook.</span></div>
   </div>
 </section>
 </div>
