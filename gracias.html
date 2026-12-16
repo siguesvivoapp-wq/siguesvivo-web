@@ -1,17 +1,37 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¡Estás dentro! · ¿Sigues vivo?</title><link rel="icon" href="perfil.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>¡Apuntado! · ¿Sigues vivo?</title><link rel="icon" href="perfil.png"><meta name="robots" content="noindex">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0f);--ink:light-dark(#111,#f4f4f2);--soft:light-dark(#6b6b6b,#a3a3a0)}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,sans-serif;text-align:center;padding:24px}
-.c{width:140px;height:140px;border-radius:50%;background:#14a05a;color:#fff;display:grid;place-items:center;margin:0 auto 28px;font:800 22px/1.1 "Inter Tight",sans-serif;box-shadow:0 0 0 14px rgba(20,160,90,.14),0 0 0 30px rgba(20,160,90,.06)}
-h1{font:800 clamp(34px,6vw,52px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0 0 14px}
-p{color:var(--soft);max-width:44ch;margin:0 auto 24px}
-a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
-</style></head><body><div>
-<div class="c">¡Dentro!</div>
-<h1>Ya estás en la lista.</h1>
-<p>Te avisaremos el primero cuando la app esté lista, con tus 3 meses de Premium gratis. Mientras tanto, síguenos para ver cómo la creamos: @siguesvivo.app</p>
-<a href="/">Volver a la web</a>
-</div></body></html>
+:root{--bg:#fffaf7;--ink:#1a1414;--soft:#4d4545;--line:#e7dcd8;--red:#c41a15;--red-dark:#9e130f;--tint:#fdeeea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:32px 20px 56px}
+main{max-width:760px;margin:auto}
+a{color:var(--red-dark);text-underline-offset:3px}
+:focus-visible{outline:3px solid #1f4fd8;outline-offset:3px;border-radius:6px}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:12px 0 8px}
+h2{font-size:22px;margin:32px 0 8px}
+p,li{color:var(--soft)}
+b,strong{color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+td{border-top:1px solid var(--line);padding:12px 8px;vertical-align:top;color:var(--soft)}
+td:first-child{color:var(--ink);font-weight:700;width:32%}
+@media(max-width:560px){td{display:block;width:auto!important;padding:4px 0}td:first-child{padding-top:14px}}
+main{text-align:center;max-width:560px}
+h1{color:#0a4f2c}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 22px;border-radius:14px;border:2px solid var(--red);font-weight:700;text-decoration:none;margin:12px 0;font-size:19px}
+.btn.wa{background:#0f7a43;border-color:#0f7a43;color:#fff}
+.btn.sec{color:var(--red-dark);background:#fff}
+</style></head><body><main>
+<img src="perfil.png" alt="" width="72" height="72" style="border-radius:50%;margin-top:24px">
+<h1 id="t">¡Apuntado! Te escribiremos el día del lanzamiento.</h1>
+<p>¿Tienes hermanos? Cuéntaselo: así también estarán tranquilos.</p>
+<a class="btn wa" href="https://wa.me/?text=Mira%2C%20he%20encontrado%20una%20app%20para%20saber%20cada%20d%C3%ADa%20que%20pap%C3%A1%20y%20mam%C3%A1%20est%C3%A1n%20bien.%20Me%20he%20apuntado%20a%20la%20lista%20de%20espera%2C%20por%20si%20te%20interesa%3A%20https%3A%2F%2Fsiguesvivo-web.pages.dev%2F%3Futm_source%3Dwhatsapp%26utm_campaign%3Dcompartir" rel="noopener">Compártelo con tus hermanos por WhatsApp</a>
+<a class="btn sec" href="/">Volver a la web</a>
+</main>
+<script>
+const q = new URLSearchParams(location.search), t = document.getElementById('t');
+if (q.has('oferta')) t.textContent = '¡Apuntado! Te escribiremos el día del lanzamiento. Tienes reservados tus 3 meses de Premium gratis.';
+if (q.has('ya')) t.textContent = '¡Ya estabas apuntado! Te escribiremos el día del lanzamiento.';
+</script>
+</body></html>

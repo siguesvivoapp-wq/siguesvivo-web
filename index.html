@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Sigues vivo? · Un toque al día para que tu familia esté tranquila</title>
-<meta name="description" content="App española de check-in diario: un toque al día y tu familia sabe que estás bien. Si no respondes, avisamos a tu círculo. Ideal para padres mayores que viven solos. Apúntate a la lista de espera.">
+<title>¿Sigues vivo? · Saber cada día que tus padres mayores están bien</title>
+<meta name="description" content="Check-in diario para padres mayores que viven solos: un toque o un WhatsApp al día y, si no responden, te avisamos. Apúntate gratis a la lista de espera.">
+<link rel="canonical" href="https://siguesvivo-web.pages.dev/">
 <link rel="icon" href="perfil.png">
-<meta property="og:title" content="¿Sigues vivo? · Un toque al día para que tu familia esté tranquila">
-<meta property="og:description" content="Tus padres hacen un check-in al día. Si un día no llega, te avisamos. Apúntate a la lista de espera.">
-<meta property="og:image" content="perfil.png">
+<!-- [IMAGEN COMPARTIR]: imagen de 1200x630 que se ve al compartir el enlace. Ahora hay una provisional (compartir.png); sustitúyela por la tuya con el mismo nombre. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="¿Sigues vivo?">
+<meta property="og:url" content="https://siguesvivo-web.pages.dev/">
+<meta property="og:title" content="¿Tus padres viven solos? Sabrás cada día que están bien.">
+<meta property="og:description" content="Un toque o un WhatsApp al día. Si un día no responden, te avisamos. Apúntate gratis a la lista de espera de ¿Sigues vivo?">
+<meta property="og:image" content="https://siguesvivo-web.pages.dev/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Tus padres viven solos? Sabrás cada día que están bien.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Tus padres viven solos? Sabrás cada día que están bien.">
+<meta name="twitter:description" content="Un toque o un WhatsApp al día. Si un día no responden, te avisamos. Apúntate gratis a la lista de espera de ¿Sigues vivo?">
+<meta name="twitter:image" content="https://siguesvivo-web.pages.dev/compartir.png">
 <meta name="theme-color" content="#c41a15">
+<!-- [CÓDIGO ANALÍTICA]: pega aquí el script de Cloudflare Web Analytics o de Plausible (sin cookies, no necesita banner). -->
 <style>
 :root{
  --bg:#fffaf7;
@@ -27,6 +41,7 @@
  --wrap:1120px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -66,7 +81,6 @@ header.top .btn{min-height:48px;padding:10px 20px;font-size:18px}
 .hero{padding:40px 0 56px}
 .hero .wrap{display:grid;gap:40px;align-items:center}
 @media(min-width:900px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
-.brandline{font-size:22px;font-weight:700;color:var(--red-dark);margin-bottom:8px}
 
 /* formulario */
 form.reg{display:grid;gap:14px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:20px;margin-top:8px}
@@ -79,32 +93,44 @@ legend{font-weight:700;font-size:18px;margin-bottom:8px;padding:0}
 .opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:18px}
 .opt input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
 .opt:has(input:checked){border-color:var(--red);background:var(--tint);font-weight:700}
-.acepto{display:flex;gap:10px;align-items:flex-start;font-size:17px;color:var(--soft)}
-.acepto input{width:24px;height:24px;margin-top:2px;accent-color:var(--red);flex:none}
+.acepto{display:flex;gap:12px;align-items:flex-start;font-size:18px;color:var(--ink);min-height:44px;cursor:pointer}
+.acepto input{width:26px;height:26px;margin-top:2px;accent-color:var(--red);flex:none}
+.casillas{display:grid;gap:6px}
+.error{margin:6px 0 0;color:#a3100b;font-weight:700;font-size:17px}
+.error::before{content:"";display:inline-block;width:18px;height:18px;margin:0 6px -3px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3100b' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5h.01'/%3E%3C/svg%3E") center/18px no-repeat}
+input[aria-invalid="true"]{border-color:#a3100b!important}
+form.reg .oferta{margin:4px 0 0;font-size:18px;max-width:none}
+.ok{background:var(--surface);border:2px solid var(--green);border-radius:var(--r);padding:22px 20px;margin-top:8px;color:var(--ink);display:grid;gap:12px}
+.ok:focus{outline:none}
+.ok .ok-t{font-size:22px;font-weight:800;margin:0;color:#0a4f2c}
+.ok p{margin:0}
+.ok .btn{width:100%}
+.btn.wa-btn{background:#0f7a43;border-color:#0f7a43}
+.btn.wa-btn:hover{background:#0a5c33;border-color:#0a5c33}
+.copiado{font-size:17px;color:var(--soft);min-height:1.4em;word-break:break-all}
 form.reg .btn{width:100%}
 .estado{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:var(--green-bg);color:#0a4f2c;font-weight:600}
 .estado.err{background:#fde8e7;color:#8a0f0b}
 .nota{font-size:17px;color:var(--soft);margin-top:12px}
-.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.store{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:8px 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-size:16px;line-height:1.2}
-.store b{display:block;font-size:19px}
-.store svg{width:26px;height:26px;fill:#fff;flex:none}
-.store .soon{display:block;font-size:16px;color:#ffd6d3}
 
-/* móvil */
+/* móvil de ejemplo: vista del hijo o la hija */
 .phone{width:min(320px,86vw);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#141414;padding:12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
-.screen{height:100%;border-radius:34px;background:#fff;display:flex;flex-direction:column;align-items:center;padding:28px 20px 22px;text-align:center;gap:10px}
+.screen{height:100%;border-radius:34px;background:#fff;display:flex;flex-direction:column;padding:30px 18px 22px;gap:14px}
 .screen .hola{font-size:16px;color:var(--soft);margin:0}
-.screen .q{font-size:24px;font-weight:800;margin:0}
-.tap{margin:auto 0;width:170px;height:170px;border-radius:50%;border:0;background:var(--red);color:#fff;font-family:inherit;font-size:26px;font-weight:800;line-height:1.15;box-shadow:0 0 0 14px rgba(196,26,21,.14);cursor:pointer}
-.tap.done{background:var(--green);box-shadow:0 0 0 14px rgba(15,122,67,.16)}
-.screen .msg{font-size:16px;color:var(--soft);margin:0;min-height:48px}
-.circ{display:flex;gap:10px;justify-content:center}
-.circ span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--green-bg);color:#0a4f2c;font-weight:800;font-size:15px;border:2px solid var(--green)}
+.screen .q{font-size:26px;font-weight:800;margin:0}
+.fam{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fam li{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-radius:16px}
+.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.av svg{width:30px;height:30px;fill:#fff}
+.av.mama{background:#b5487a}.av.papa{background:#2f6db3}
+.fam .nm{font-weight:700;font-size:18px;flex:1}
+.fam .hecho{font-weight:700;font-size:17px;color:#0a5c33;background:var(--green-bg);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.todo{margin:auto 0 0;text-align:center;font-weight:800;font-size:21px;background:var(--green-bg);color:#0a4f2c;border-radius:16px;padding:16px 10px}
+.screen .msg{font-size:16px;color:var(--soft);margin:0;text-align:center}
 
 /* pasos */
 .steps{display:grid;gap:18px;counter-reset:p;list-style:none;padding:0;margin:0}
-@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
 .steps li{background:var(--bg);border:2px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
 .steps li.main{border-color:var(--red);background:var(--tint)}
 .steps li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:21px;margin-bottom:12px}
@@ -119,7 +145,7 @@ form.reg .btn{width:100%}
 .timeline li:last-child{padding-bottom:0}
 .timeline li::after{content:"";position:absolute;left:45px;top:56px;bottom:4px;width:3px;background:var(--line)}
 .timeline li:last-child::after{display:none}
-.timeline .t{display:grid;place-items:center;width:92px;min-height:52px;border-radius:12px;background:var(--surface);border:2px solid var(--line);font-weight:800;font-size:18px;text-align:center;line-height:1.15;padding:4px;position:relative;z-index:1}
+.timeline .t{align-self:start;display:grid;place-items:center;width:92px;min-height:52px;border-radius:12px;background:var(--surface);border:2px solid var(--line);font-weight:800;font-size:18px;text-align:center;line-height:1.15;padding:4px;position:relative;z-index:1}
 .timeline li.alerta .t{background:var(--red);border-color:var(--red);color:#fff}
 .timeline h3{margin:10px 0 4px}
 .timeline p{margin:0;color:var(--soft)}
@@ -152,12 +178,12 @@ section.alt .card{background:var(--bg)}
 .modos{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:8px;color:var(--soft)}
 
 /* precios */
-.periodo{display:none;margin:0 auto 26px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:5px;gap:4px;flex-wrap:wrap;justify-content:center}
-.js .periodo{display:flex;width:max-content;max-width:100%}
-.periodo button{font-family:inherit;font-size:19px;font-weight:700;border:0;border-radius:15px;padding:10px 20px;min-height:48px;background:transparent;color:var(--ink);cursor:pointer}
-.periodo button span{font-weight:600}
-.periodo button[aria-pressed="true"]{background:var(--red);color:#fff}
-.periodo button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.periodo{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:0 auto 26px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:5px}
+.periodo label{flex:1 1 auto;justify-content:center;font-size:19px;font-weight:700;border-radius:15px;padding:10px 20px;min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--ink)}
+.periodo label span{font-weight:600;margin-left:.3em}
+.periodo input:checked+label{background:var(--red);color:#fff}
+.periodo input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
 .plans{display:grid;gap:18px;align-items:stretch}
 @media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
 .plan{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
@@ -176,14 +202,28 @@ section.alt .card{background:var(--bg)}
 .plan li .d b{color:var(--ink);font-weight:700}
 .plan li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c41a15' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
 .plan .a{display:none}
-.anual .plan .m{display:none}
-.anual .plan span.a{display:inline}
-.anual .plan p.a{display:block}
-.js .solo-nojs{display:none}
+#precios:has(#periodo-anual:checked) .plan .m{display:none}
+#precios:has(#periodo-anual:checked) .plan span.a{display:inline}
+#precios:has(#periodo-anual:checked) .plan p.a{display:block}
 .letra{max-width:760px;margin:22px auto 0;text-align:center;font-size:16px;color:var(--soft)}
 .oferta{margin:0 auto 22px;max-width:640px;text-align:center;font-weight:700;font-size:20px;background:var(--tint);border:2px solid var(--red);color:var(--ink);border-radius:14px;padding:14px 18px}
 .oferta strong{color:var(--red-dark)}
 .plan-elegido{margin:0;font-weight:700;color:var(--red-dark)}
+
+/* también para ti */
+.tambien{padding:48px 0}
+.tambien .box{max-width:760px;margin:0 auto}
+.tambien h2{font-size:clamp(24px,3.6vw,30px)}
+.modos{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.modos li{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+.modos b{color:var(--red-dark)}
+.tambien .peq{font-size:17px;color:var(--soft);margin:0}
+
+/* quiénes somos */
+.quien{display:grid;gap:24px;align-items:center;max-width:820px;margin:0 auto}
+@media(min-width:700px){.quien{grid-template-columns:180px 1fr}}
+.quien .foto{width:180px;height:180px;border-radius:50%;overflow:hidden;background:var(--tint);display:grid;place-items:center;font-weight:700;color:var(--red-dark);margin:0 auto}
+.quien .foto img{width:100%;height:100%;object-fit:cover}
 
 /* faq */
 .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
@@ -202,10 +242,16 @@ details > div p:last-child{margin:0}
 .final .box{max-width:720px;margin:0 auto}
 .final form.reg{border:0;color:var(--ink)}
 
-footer{padding:36px 0;border-top:1px solid var(--line);font-size:17px;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer{padding:40px 0 48px;border-top:1px solid var(--line);font-size:17px;color:var(--soft);background:var(--surface)}
+footer .cols{display:grid;gap:24px}
+@media(min-width:800px){footer .cols{grid-template-columns:1.3fr 1fr 1fr}}
+footer h2{font-size:18px;margin:0 0 8px;color:var(--ink)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{display:inline-block;padding:6px 0}
+footer .logo{margin-bottom:8px}
+footer p{margin:0 0 6px}
+footer .pie{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -219,20 +265,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 
 <main id="contenido">
 
-<!-- 2. PORTADA -->
+<!-- 1. PORTADA -->
 <section class="hero" aria-labelledby="titulo">
  <div class="wrap">
   <div>
-   <p class="brandline">¿Sigues vivo? · Un toque al día para que tu familia esté tranquila</p>
    <h1 id="titulo">¿Tus padres viven solos? Sabrás cada día que están bien.</h1>
-   <p class="lead">Un toque al día, a la hora que elijan. Si un día no llega, primero se lo recordamos y, si siguen sin responder, te avisamos a ti. Solo te llamamos si no respondes. Y sin preocuparte de más.</p>
-   <form class="reg" id="apuntate" method="POST" action="/api/registro" aria-label="Lista de espera">
+   <p class="lead">Un toque o un WhatsApp al día, a la hora que elijan. Si un día no responden, primero se lo recordamos. Si siguen sin contestar, te avisamos a ti.</p>
+   <div class="reg-wrap">
+   <form class="reg" id="apuntate" method="POST" action="/api/registro" aria-label="Lista de espera" novalidate>
+    <!-- [SERVICIO FORMULARIO]: ahora los correos se guardan en la base de datos de la propia web (Cloudflare KV, /api/registro). Si cambias a Brevo, MailerLite u otro servicio, cambia aquí el action y en functions/api. -->
     <input type="hidden" name="origen" value="portada">
     <p class="plan-elegido" hidden></p>
     <p hidden><label>No rellenar: <input name="web" tabindex="-1" autocomplete="off"></label></p>
     <div>
      <label class="f" for="email1">Tu correo electrónico</label>
-     <input id="email1" name="email" type="email" required maxlength="254" placeholder="nombre@correo.com" autocomplete="email">
+     <input id="email1" name="email" type="email" required maxlength="254" placeholder="nombre@correo.com" autocomplete="email" aria-describedby="email1-error">
+     <p class="error" id="email1-error" hidden></p>
     </div>
     <fieldset>
      <legend>¿Para quién es?</legend>
@@ -242,56 +290,68 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
       <label class="opt"><input type="radio" name="para" value="para-los-dos"> Para los dos</label>
      </div>
     </fieldset>
-    <label class="acepto"><input type="checkbox" name="acepto" value="1" required><span>Acepto la <a href="/privacidad.html">política de privacidad</a> y que me aviséis por correo del lanzamiento.</span></label>
+    <div class="casillas">
+     <label class="acepto"><input type="checkbox" name="privacidad" value="1" required aria-describedby="privacidad1-error"><span>He leído la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+     <p class="error" id="privacidad1-error" hidden></p>
+     <label class="acepto"><input type="checkbox" name="novedades" value="1" required aria-describedby="novedades1-error"><span>Quiero recibir un correo cuando salga la app.</span></label>
+     <p class="error" id="novedades1-error" hidden></p>
+    </div>
+    <p class="oferta"><strong>Oferta de lanzamiento:</strong> los primeros 5.000 en apuntarse tendrán 3 meses de Premium gratis.</p>
     <button class="btn" type="submit">Apuntarme a la lista de espera</button>
    </form>
-   <p class="estado" role="status" hidden></p>
-   <p class="nota">Gratis y sin compromiso. Te escribiremos solo para avisarte del lanzamiento.</p>
-   <div class="stores" aria-label="Descarga (próximamente)">
-    <a class="store" href="#apuntate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.9 4.6 7.9 3.8 9.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.3-3.8zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><span class="soon">Próximamente en</span><b>App Store</b></span></a>
-    <a class="store" href="#apuntate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1zm11 8.6 2.5-2.5-11-6.3 8.5 8.8zm3.6-1.9 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.6 2.8-3.1zM6.1 22l11-6.3-2.5-2.5L6.1 22z"/></svg><span><span class="soon">Próximamente en</span><b>Google Play</b></span></a>
+   <p class="estado err" role="alert" hidden></p>
+   <div class="ok" tabindex="-1" hidden>
+    <p class="ok-t" role="status"></p>
+    <p>¿Tienes hermanos? Cuéntaselo: así también estarán tranquilos.</p>
+    <a class="btn wa-btn" href="https://wa.me/?text=" target="_blank" rel="noopener">Compártelo con tus hermanos por WhatsApp</a>
+    <button class="btn sec copiar" type="button">Copiar el enlace</button>
+    <p class="copiado" aria-live="polite"></p>
    </div>
+   </div>
+   <p class="nota">Gratis y sin compromiso. Te escribiremos solo para avisarte del lanzamiento.</p>
   </div>
   <div>
-   <div class="phone" aria-label="Ejemplo de la pantalla de la app">
-    <div class="screen">
-     <p class="hola">Hola, Carmen</p>
-     <p class="q">¿Sigues vivo?</p>
-     <button class="tap" id="tap" type="button" aria-pressed="false">Estoy<br>bien</button>
-     <p class="msg" id="msg">Tu hora: antes de las 10:00</p>
-     <div class="circ" aria-label="Tu círculo"><span>L</span><span>M</span><span>J</span></div>
+   <div class="phone" role="img" aria-label="Ejemplo de la app vista por una hija: hoy, mamá hizo su check-in a las 9:42 y papá a las 9:15. Todo bien hoy.">
+    <div class="screen" aria-hidden="true">
+     <p class="hola">Hola, Lucía</p>
+     <p class="q">Hoy</p>
+     <ul class="fam">
+      <li><span class="av mama"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span><span class="nm">Mamá</span><span class="hecho">✓ 9:42</span></li>
+      <li><span class="av papa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span><span class="nm">Papá</span><span class="hecho">✓ 9:15</span></li>
+     </ul>
+     <p class="todo">Todo bien hoy 💚</p>
+     <p class="msg">Mañana te volvemos a contar.</p>
     </div>
    </div>
   </div>
  </div>
 </section>
 
-<!-- 3. CÓMO FUNCIONA -->
+<!-- 2. CÓMO FUNCIONA -->
 <section class="alt" id="como" aria-labelledby="h-como">
  <div class="wrap">
   <div class="intro center">
    <span class="kicker">Cómo funciona</span>
-   <h2 id="h-como">Tres pasos. Un toque al día.</h2>
-   <p class="lead">En España más de 4,4 millones de personas viven solas, y cerca de 1,8 millones tienen 65 años o más (INE). ¿Sigues vivo? está pensada para que nadie pase días sin que alguien sepa de él.</p>
+   <h2 id="h-como">Sencillo para ellos. Tranquilidad para ti.</h2>
   </div>
   <ol class="steps">
    <li class="main">
-    <span class="tag">La forma principal</span>
-    <h3>Un toque en la app</h3>
-    <p>Cada día, a la hora que tú elijas, abres la app y pulsas un botón grande: «Estoy bien». Tardas un segundo.</p>
+    <h3>Un toque o un WhatsApp al día</h3>
+    <p>A la hora que elijan, tus padres pulsan un botón grande, «Estoy bien», o contestan «Sí» a un WhatsApp. Tardan un segundo y no necesitan ayuda.</p>
    </li>
    <li>
-    <h3>Tu círculo, tranquilo</h3>
-    <p>Las personas que tú elijas (familia, amigos, un vecino) ven que has hecho tu check-in. Sin mensajes ni llamadas de más.</p>
+    <h3>Tú ves que están bien</h3>
+    <p>Desde tu móvil sabes quién ha hecho hoy su check-in. Tú eliges quién más forma parte del círculo (tus hermanos, un vecino) y en qué orden se le avisa.</p>
    </li>
    <li>
-    <h3>Si no respondes, avisamos</h3>
-    <p>Primero te lo recordamos a ti. Si sigues sin responder, avisamos a tu círculo por WhatsApp con tu última ubicación.</p>
+    <h3>Si no responden, te avisamos</h3>
+    <p>Primero se lo recordamos a ellos. Si siguen sin contestar, te avisamos por WhatsApp con su última ubicación, y también por SMS y llamada en los planes de pago.</p>
+   </li>
+   <li>
+    <h3>Pausa cuando haga falta</h3>
+    <p>Vacaciones, unos días en el hospital, un viaje: se pausan los avisos y se reactivan al volver, para que nadie se preocupe sin motivo.</p>
    </li>
   </ol>
-  <div class="alt-op">
-   <p><span class="tag fam">Plan Familia</span><br><strong>¿Tus padres no quieren instalar nada?</strong> Con el plan Familia pueden hacer el check-in diario contestando un WhatsApp, sin instalar la app.</p>
-  </div>
  </div>
 </section>
 
@@ -307,12 +367,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    <li><span class="t">Tu hora</span><div><h3>Recordatorio en la app</h3><p>Si a tu hora no has hecho el check-in, te llega un aviso suave al móvil.</p></div></li>
    <li><span class="t">+30 min</span><div><h3>Segundo recordatorio</h3><p>Por si se te ha pasado. Con un toque, todo queda en orden y nadie se entera.</p></div></li>
    <li class="alerta"><span class="t">+60 min</span><div><h3>Aviso a tu círculo</h3><p>Avisamos a tus contactos con un mensaje tranquilo y tu última ubicación conocida, para que puedan llamarte o pasar a verte.</p></div></li>
-   <li class="alerta"><span class="t">Si nadie responde</span><div><h3>Siguiente contacto y recordatorio del 112</h3><p>Si nadie de tu círculo confirma que se encarga, avisamos al siguiente contacto y le recordamos que, si hay una emergencia, llame al 112.</p></div></li>
+   <li class="alerta"><span class="t">Si nadie responde</span><div><h3>Siguiente contacto y recordatorio del 112</h3><p>Si nadie de tu círculo confirma que se encarga, avisamos al siguiente contacto y le recordamos que, si hay una urgencia, llame al 112.</p></div></li>
   </ol>
  </div>
 </section>
 
-<!-- 5. REGÁLASELO A TUS PADRES -->
+<!-- 4. REGÁLASELO A TUS PADRES -->
 <section class="alt" id="padres" aria-labelledby="h-padres">
  <div class="wrap">
   <div class="gift">
@@ -322,8 +382,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
     <p class="lead">Tú lo preparas, ellos casi ni lo notan, y tú ganas tranquilidad.</p>
     <ul class="checks">
      <li><span><strong>Se configura en 2 minutos.</strong> Lo dejas listo tú desde tu móvil.</span></li>
-     <li><span><strong>Tus padres solo contestan un WhatsApp al día.</strong> Sin instalar nada (plan Familia).</span></li>
-     <li><span><strong>Tú recibes la tranquilidad.</strong> Y si un día no contestan, te avisamos.</span></li>
+     <li><span><strong>Tus padres solo contestan un WhatsApp al día.</strong> Sin instalar nada.</span></li>
+     <li><span><strong>Puedes probarlo gratis.</strong> El primer mes de check-in por WhatsApp es gratis con el plan Básico, y después decides si sigues con WhatsApp o si se pasan a la app.</span></li>
+     <li><span><strong>Tú ganas tranquilidad.</strong> Y si un día no contestan, te avisamos.</span></li>
     </ul>
     <a class="btn" href="#apuntate" data-para="para-mis-padres">Quiero que mis padres lo usen</a>
    </div>
@@ -333,42 +394,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
     <p class="bub out">Sí<small>10:04 ✓✓</small></p>
     <p class="bub in">¡Perfecto! Ya les hemos dicho que estás bien. Hasta mañana 💚<small>10:04</small></p>
    </div>
-  </div>
- </div>
-</section>
-
-<!-- 6. CASOS DE USO -->
-<section id="casos" aria-labelledby="h-casos">
- <div class="wrap">
-  <div class="intro center">
-   <span class="kicker">También para ti</span>
-   <h2 id="h-casos">Para cualquier momento en que conviene que alguien lo sepa</h2>
-  </div>
-  <div class="cards c3">
-   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Vives solo</h3><p>Si un día te pasa algo en casa, alguien lo sabrá ese mismo día, no al cabo de una semana.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><h3>Sales de noche</h3><p>Pon una hora de vuelta. Si no confirmas que has llegado, tus amigos se enteran.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Primera cita</h3><p>Modo cita: una amiga sabrá dónde estás y recibirá un aviso si no le confirmas que todo va bien.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20l6-11 4 7 3-4 5 8z"/><path d="M7.5 12l1.5 1.5 1.5-1.5"/></svg></div><h3>Rutas y deporte</h3><p>Modo ruta: dices cuándo vuelves de la montaña o de correr y, si no confirmas, avisamos.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div><h3>Viajes</h3><p>Modo viaje: marcas tu hora de llegada y tu círculo sabrá si has llegado bien.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 13.5 18.5V20"/><path d="M14 20v-1a4 4 0 0 1 7.5-2"/></svg></div><h3>Padres mayores</h3><p>El uso principal: un toque o un WhatsApp al día, y toda la familia tranquila.</p></div>
-  </div>
- </div>
-</section>
-
-<!-- 7. FUNCIONES -->
-<section class="alt" id="funciones" aria-labelledby="h-func">
- <div class="wrap">
-  <div class="intro center">
-   <span class="kicker">Funciones</span>
-   <h2 id="h-func">Sencilla por fuera, completa por dentro</h2>
-  </div>
-  <div class="cards c3">
-   <div class="card"><h3>Check-in de un toque</h3><p>Un botón grande y claro. Pensado para que cualquiera lo use sin ayuda.</p><p class="ej"><b>Ejemplo:</b> tu madre desayuna, abre la app, pulsa «Estoy bien» y ya está. Tú ves que hoy todo va bien.</p></div>
-   <div class="card"><h3>Tu hora, tus reglas</h3><p>Eliges a qué hora haces el check-in y cuánto margen quieres antes de que avisemos.</p><p class="ej"><b>Ejemplo:</b> check-in antes de las 10:00 y, si no llega, una hora de margen con recordatorios antes de avisar a nadie.</p></div>
-   <div class="card"><h3>Círculos de confianza</h3><p>Familia, amigos, vecinos. Tú decides quién recibe el aviso y en qué orden.</p><p class="ej"><b>Ejemplo:</b> primero tu hija; si ella no contesta, tu hermano; y después la vecina, que tiene llave de casa.</p></div>
-   <div class="card"><h3>Avisos por WhatsApp, SMS y llamada</h3><p>WhatsApp en todos los planes. SMS y llamada en los planes de pago. Solo si no respondes.</p><p class="ej"><b>Ejemplo:</b> tu círculo recibe «Pepe no ha hecho hoy su check-in. Prueba a llamarle», con su última ubicación.</p></div>
-   <div class="card"><h3>Modos cita, ruta y viaje</h3><p>Temporizadores para momentos concretos: si no confirmas a tiempo, avisamos.</p><ul class="modos"><li><b>Cita:</b> quedas con alguien nuevo y pones las 23:30 para confirmar que todo va bien.</li><li><b>Ruta:</b> sales a la montaña y dices que vuelves a las 18:00.</li><li><b>Viaje:</b> coges el coche a otra ciudad y marcas tu hora de llegada.</li></ul></div>
-   <div class="card"><h3>Pausa cuando lo necesites</h3><p>Vacaciones, un ingreso, un viaje: pausas los avisos y los reactivas cuando quieras.</p><p class="ej"><b>Ejemplo:</b> tu padre pasa una semana en el hospital; pausas los avisos y nadie recibe alertas por error.</p></div>
   </div>
  </div>
 </section>
@@ -386,7 +411,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></div><h3>Datos en la UE</h3><p>Guardaremos tus datos en servidores de la Unión Europea y cumpliendo el RGPD.</p></div>
    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Cifrado</h3><p>Las comunicaciones y los datos irán cifrados.</p></div>
    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Nunca vendemos datos</h3><p>No vendemos ni cedemos tus datos a nadie para publicidad.</p></div>
-   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div><h3>No sustituye al 112</h3><p>¿Sigues vivo? avisa a tu gente. Si hay una emergencia, llama siempre al 112.</p></div>
+   <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div><h3>No sustituye al 112</h3><p>¿Sigues vivo? avisa a tu gente. Si hay una urgencia, llama siempre al 112.</p></div>
    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Tú tienes el control</h3><p>Puedes ver, cambiar o borrar tus datos cuando quieras. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p></div>
   </div>
  </div>
@@ -402,7 +427,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
  </div>
 </section>
 
-<!-- 9. PRECIOS -->
+<!-- 6. PRECIOS -->
 <section class="alt" id="precios" aria-labelledby="h-precios">
  <div class="wrap">
   <div class="intro center">
@@ -431,6 +456,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
      "d": "Cada día, a tu hora, pulsas «Estoy bien» y tu círculo sabe que todo va bien."
     },
     {
+     "t": "Check-in por WhatsApp para 1 persona, gratis el primer mes, sin instalar la app",
+     "d": "Ideal para probarlo con tu padre o tu madre. Después del primer mes, en el plan Básico el check-in se hace en la app."
+    },
+    {
      "t": "1 círculo de hasta 3 contactos",
      "d": "Las personas que recibirán el aviso: por ejemplo, tus hijos o un vecino."
     },
@@ -443,8 +472,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
      "d": "Solo se comparte cuando salta el aviso, para que sepan dónde buscarte."
     },
     {
-     "t": "1 hora fija de check-in",
-     "d": "Eliges una hora y es la misma todos los días."
+     "t": "1 hora de check-in al día (la cambias cuando quieras)",
+     "d": "Por ejemplo, antes de las 10:00. Si un día te viene mejor otra hora, la cambias en un momento."
     },
     {
      "t": "Pausar avisos (vacaciones, hospital, viaje)",
@@ -463,8 +492,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    "incluye": [
     "Todo lo de Básico",
     {
+     "t": "Check-in diario por WhatsApp, sin límite de tiempo",
+     "d": "Sin instalar la app, todo el tiempo que quieras."
+    },
+    {
      "t": "Círculos ilimitados",
-     "d": "Tantos grupos como quieras (familia, amigos, compañeros de piso) y eliges a quién avisar en cada caso."
+     "d": "Tantos grupos como quieras (familia, amigos, vecinos) y eliges a quién avisar en cada caso."
     },
     {
      "t": "Aviso extra por SMS y llamada",
@@ -472,12 +505,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
     },
     {
      "t": "Modos cita, ruta y viaje con temporizador",
-     "d": [
-      "Cita: quedas con alguien que no conoces y pones una hora para confirmar que todo va bien.",
-      "Ruta: antes de salir a la montaña o a correr, dices a qué hora vuelves.",
-      "Viaje: marcas tu hora de llegada y tu círculo sabrá si has llegado bien.",
-      "Si no confirmas a tiempo, avisamos."
-     ]
+     "d": "Te los contamos en «También para ti», justo debajo."
     },
     {
      "t": "Horarios flexibles (varias horas, distintas según el día)",
@@ -504,7 +532,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
      "d": "Por ejemplo, tu padre, tu madre y tus suegros, cada uno con su propio check-in."
     },
     {
-     "t": "Check-in por WhatsApp, sin instalar la app",
+     "t": "Check-in diario por WhatsApp para todos, sin instalar la app",
      "d": "Cada día les llega un mensaje y contestan «Sí». No necesitan instalar nada ni saber usar apps."
     },
     {
@@ -524,17 +552,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 }
   </script>
   <!-- PLANES:INICIO -->
-<div class="periodo" role="group" aria-label="Forma de pago">
- <button type="button" data-periodo="mensual" aria-pressed="true">Mensual</button>
- <button type="button" data-periodo="anual" aria-pressed="false">Anual <span>(ahorra hasta un 33%)</span></button>
-</div>
+<fieldset class="periodo"><legend class="sr">Forma de pago</legend>
+ <input class="sr" type="radio" name="periodo" id="periodo-mensual" value="mensual" checked><label for="periodo-mensual">Mensual</label>
+ <input class="sr" type="radio" name="periodo" id="periodo-anual" value="anual"><label for="periodo-anual">Anual <span>(ahorra hasta un 33%)</span></label>
+</fieldset>
 <div class="plans" id="planes">
 <article class="plan" aria-labelledby="plan-basico">
  <h3 id="plan-basico">Básico</h3>
  <p class="for">Para empezar a cuidarte.</p>
  <p class="price">0 €<small> para siempre</small></p>
  <p class="iva">IVA incluido</p>
- <ul><li><div>Check-in diario en la app con un toque<span class="d">Cada día, a tu hora, pulsas «Estoy bien» y tu círculo sabe que todo va bien.</span></div></li><li><div>1 círculo de hasta 3 contactos<span class="d">Las personas que recibirán el aviso: por ejemplo, tus hijos o un vecino.</span></div></li><li><div>Aviso por WhatsApp si no respondes<span class="d">Si no haces el check-in, primero te lo recordamos. Si sigues sin responder, les escribimos.</span></div></li><li><div>Tu última ubicación en el aviso<span class="d">Solo se comparte cuando salta el aviso, para que sepan dónde buscarte.</span></div></li><li><div>1 hora fija de check-in<span class="d">Eliges una hora y es la misma todos los días.</span></div></li><li><div>Pausar avisos (vacaciones, hospital, viaje)<span class="d">Si vas a estar fuera o ingresado, paras los avisos y los reactivas al volver.</span></div></li></ul>
+ <ul><li><div>Check-in diario en la app con un toque<span class="d">Cada día, a tu hora, pulsas «Estoy bien» y tu círculo sabe que todo va bien.</span></div></li><li><div>Check-in por WhatsApp para 1 persona, gratis el primer mes, sin instalar la app<span class="d">Ideal para probarlo con tu padre o tu madre. Después del primer mes, en el plan Básico el check-in se hace en la app.</span></div></li><li><div>1 círculo de hasta 3 contactos<span class="d">Las personas que recibirán el aviso: por ejemplo, tus hijos o un vecino.</span></div></li><li><div>Aviso por WhatsApp si no respondes<span class="d">Si no haces el check-in, primero te lo recordamos. Si sigues sin responder, les escribimos.</span></div></li><li><div>Tu última ubicación en el aviso<span class="d">Solo se comparte cuando salta el aviso, para que sepan dónde buscarte.</span></div></li><li><div>1 hora de check-in al día (la cambias cuando quieras)<span class="d">Por ejemplo, antes de las 10:00. Si un día te viene mejor otra hora, la cambias en un momento.</span></div></li><li><div>Pausar avisos (vacaciones, hospital, viaje)<span class="d">Si vas a estar fuera o ingresado, paras los avisos y los reactivas al volver.</span></div></li></ul>
  <a class="btn sec" href="#apuntate" data-origen="plan-basico" data-plan="Básico">Apuntarme gratis</a>
 </article>
 <article class="plan" aria-labelledby="plan-premium">
@@ -542,9 +570,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
  <p class="for">Para quien sale, viaja y queda.</p>
  <p class="price"><span class="m">4,99 €<small>/mes</small></span><span class="a">39,99 €<small>/año</small></span></p>
  <p class="eq a">Equivale a 3,33 €/mes</p>
- <p class="eq solo-nojs">o 39,99 €/año (3,33 €/mes)</p>
  <p class="iva">IVA incluido</p>
- <ul><li><div>Todo lo de Básico</div></li><li><div>Círculos ilimitados<span class="d">Tantos grupos como quieras (familia, amigos, compañeros de piso) y eliges a quién avisar en cada caso.</span></div></li><li><div>Aviso extra por SMS y llamada<span class="d">Si un WhatsApp no basta, tu círculo recibe también un SMS y una llamada.</span></div></li><li><div>Modos cita, ruta y viaje con temporizador<span class="d"><b>Cita:</b> quedas con alguien que no conoces y pones una hora para confirmar que todo va bien.</span><span class="d"><b>Ruta:</b> antes de salir a la montaña o a correr, dices a qué hora vuelves.</span><span class="d"><b>Viaje:</b> marcas tu hora de llegada y tu círculo sabrá si has llegado bien.</span><span class="d">Si no confirmas a tiempo, avisamos.</span></div></li><li><div>Horarios flexibles (varias horas, distintas según el día)<span class="d">Por ejemplo, a las 9:00 entre semana y a las 11:00 el fin de semana, o dos check-ins al día.</span></div></li></ul>
+ <ul><li><div>Todo lo de Básico</div></li><li><div>Check-in diario por WhatsApp, sin límite de tiempo<span class="d">Sin instalar la app, todo el tiempo que quieras.</span></div></li><li><div>Círculos ilimitados<span class="d">Tantos grupos como quieras (familia, amigos, vecinos) y eliges a quién avisar en cada caso.</span></div></li><li><div>Aviso extra por SMS y llamada<span class="d">Si un WhatsApp no basta, tu círculo recibe también un SMS y una llamada.</span></div></li><li><div>Modos cita, ruta y viaje con temporizador<span class="d">Te los contamos en «También para ti», justo debajo.</span></div></li><li><div>Horarios flexibles (varias horas, distintas según el día)<span class="d">Por ejemplo, a las 9:00 entre semana y a las 11:00 el fin de semana, o dos check-ins al día.</span></div></li></ul>
  <a class="btn sec" href="#apuntate" data-origen="plan-premium" data-plan="Premium" data-para="para-mi">Quiero Premium</a>
 </article>
 <article class="plan dest" aria-labelledby="plan-familia">
@@ -553,10 +580,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
  <p class="for">Para cuidar de tus padres sin que instalen nada.</p>
  <p class="price"><span class="m">9,99 €<small>/mes</small></span><span class="a">89,99 €<small>/año</small></span></p>
  <p class="eq a">Equivale a 7,50 €/mes</p>
- <p class="eq solo-nojs">o 89,99 €/año (7,50 €/mes)</p>
  <p class="iva">IVA incluido</p>
  <p class="nota"><span class="m">Solo 2,50 € por persona al mes. Sin aparatos ni permanencia.</span><span class="a">Solo 1,87 € por persona al mes. Sin aparatos ni permanencia.</span></p>
- <ul><li><div>Todo lo de Premium para hasta 4 personas protegidas<span class="d">Por ejemplo, tu padre, tu madre y tus suegros, cada uno con su propio check-in.</span></div></li><li><div>Check-in por WhatsApp, sin instalar la app<span class="d">Cada día les llega un mensaje y contestan «Sí». No necesitan instalar nada ni saber usar apps.</span></div></li><li><div>Panel para ver a todos de un vistazo<span class="d">Desde tu móvil ves quién ha hecho hoy su check-in y quién no.</span></div></li><li><div>Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»<span class="d">Te llega cada semana, para saber cómo va todo sin tener que preguntar.</span></div></li></ul>
+ <ul><li><div>Todo lo de Premium para hasta 4 personas protegidas<span class="d">Por ejemplo, tu padre, tu madre y tus suegros, cada uno con su propio check-in.</span></div></li><li><div>Check-in diario por WhatsApp para todos, sin instalar la app<span class="d">Cada día les llega un mensaje y contestan «Sí». No necesitan instalar nada ni saber usar apps.</span></div></li><li><div>Panel para ver a todos de un vistazo<span class="d">Desde tu móvil ves quién ha hecho hoy su check-in y quién no.</span></div></li><li><div>Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»<span class="d">Te llega cada semana, para saber cómo va todo sin tener que preguntar.</span></div></li></ul>
  <a class="btn" href="#apuntate" data-origen="plan-familia" data-plan="Familia" data-para="para-mis-padres">Quiero el plan Familia</a>
 </article>
 </div>
@@ -565,7 +591,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
  </div>
 </section>
 
-<!-- 10. PREGUNTAS FRECUENTES -->
+<!-- 7. TAMBIÉN PARA TI (secundaria: los modos se explican solo aquí) -->
+<section class="tambien" id="tambien" aria-labelledby="h-tambien">
+ <div class="wrap">
+  <div class="box">
+   <h2 id="h-tambien">También para ti</h2>
+   <p>Si vives solo o sales a menudo, ¿Sigues vivo? también te cuida a ti. Con Premium y Familia tienes tres modos con temporizador:</p>
+   <ul class="modos">
+    <li><b>Cita:</b> quedas con alguien nuevo y pones una hora para confirmar que todo va bien.</li>
+    <li><b>Ruta:</b> sales a la montaña o a correr y dices a qué hora vuelves.</li>
+    <li><b>Viaje:</b> marcas tu hora de llegada y tu círculo sabrá que has llegado bien.</li>
+   </ul>
+   <p class="peq">Si no confirmas a tiempo, avisamos a tu círculo.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 8. QUIÉNES SOMOS: oculto hasta que pongas tu foto y tu historia.
+     1) Sustituye [TU FOTO] por: <img src="nerea.jpg" alt="Nerea Muñoz Pont" width="180" height="180">
+     2) Sustituye [TU HISTORIA] por 2-3 frases en primera persona sobre por qué creaste la app.
+     3) Quita el atributo hidden de la sección. -->
+<section class="alt" id="quienes" aria-labelledby="h-quienes" hidden>
+ <div class="wrap">
+  <div class="quien">
+   <div class="foto">[TU FOTO]</div>
+   <div>
+    <span class="kicker">Quiénes somos</span>
+    <h2 id="h-quienes">Hola, soy Nerea Muñoz Pont</h2>
+    <p>[TU HISTORIA]</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9. PREGUNTAS FRECUENTES -->
 <section id="faq" aria-labelledby="h-faq">
  <div class="wrap">
   <div class="intro center">
@@ -573,35 +632,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    <h2 id="h-faq">Lo que más nos preguntan</h2>
   </div>
   <div class="faq">
-   <details><summary>¿Mis padres necesitan instalar la app?</summary><div><p>No, si tenéis el plan Familia: pueden hacer el check-in diario contestando un WhatsApp. En los demás planes, el check-in se hace con un toque dentro de la app.</p></div></details>
-   <details><summary>¿Qué pasa si me quedo sin batería o sin cobertura?</summary><div><p>Si no haces el check-in a tu hora, el sistema sigue el proceso normal: recordatorios y, después, aviso a tu círculo con tu última ubicación conocida. Por eso el mensaje que recibe tu familia es tranquilo y les sugiere llamarte primero. Si sabes que vas a estar sin cobertura, puedes pausar los avisos o usar el modo viaje o ruta.</p></div></details>
-   <details><summary>¿Puedo pausar los avisos (vacaciones, hospital, viaje)?</summary><div><p>Sí. Podrás pausarlos durante el tiempo que quieras y reactivarlos cuando vuelvas. Tu círculo verá que están en pausa, para que no se preocupe.</p></div></details>
-   <details><summary>¿Qué pasa si me olvido un día? ¿Se asusta mi familia por nada?</summary><div><p>Antes de avisar a nadie, te enviamos dos recordatorios. Con un toque todo queda en orden. Y si al final avisamos, el mensaje es calmado: les dice que no has hecho tu check-in y les sugiere llamarte. Puedes ajustar los tiempos para tener más margen.</p></div></details>
-   <details><summary>¿Mi familia puede ver dónde estoy todo el rato?</summary><div><p>No. Tu ubicación solo se comparte si no respondes y saltan los avisos. En el día a día tu círculo solo ve si has hecho tu check-in.</p></div></details>
-   <details><summary>¿Qué datos guardáis y dónde?</summary><div><p>Solo lo necesario para que funcione: tu nombre, tus contactos de confianza, tu horario de check-in y, únicamente cuando salta un aviso, tu última ubicación. Los guardaremos cifrados en servidores de la Unión Europea, cumpliendo el RGPD. Nunca vendemos tus datos. Más información en la <a href="/privacidad.html">política de privacidad</a>.</p></div></details>
-   <details><summary>¿Sustituye a la teleasistencia o al 112?</summary><div><p>No. Es un complemento. ¿Sigues vivo? avisa a las personas que tú elijas. Ante cualquier emergencia, llama siempre al 112.</p></div></details>
-   <details><summary>¿En qué se diferencia de la teleasistencia municipal o de Cruz Roja?</summary><div><p>La teleasistencia suele funcionar con un pulsador o un aparato en casa conectado a una central de atención, y se gestiona a través de servicios sociales o de una entidad. ¿Sigues vivo? es más sencilla: un check-in diario desde el móvil (o por WhatsApp con el plan Familia) y, si no llega, avisamos a tu propia gente. No hay central de atención. Se pueden usar las dos a la vez.</p></div></details>
+   <details><summary>¿Mis padres necesitan instalar la app?</summary><div><p>No hace falta. Pueden hacer el check-in contestando un WhatsApp cada día, sin instalar nada. Con el plan Básico puedes probarlo gratis el primer mes con una persona; después, el WhatsApp diario sigue con Premium o Familia, o el check-in pasa a hacerse con un toque en la app.</p></div></details>
+   <details><summary>¿Qué pasa si se quedan sin batería o sin cobertura?</summary><div><p>Si no hacen el check-in a su hora, se sigue el proceso normal: recordatorios y, después, aviso a su círculo con su última ubicación conocida. Por eso el mensaje que recibes es tranquilo y te sugiere llamar primero. Si saben que van a estar sin cobertura, pueden pausar los avisos.</p></div></details>
+   <details><summary>¿Se pueden pausar los avisos (vacaciones, hospital, viaje)?</summary><div><p>Sí. Se pausan durante el tiempo que haga falta y se reactivan al volver. Las personas del círculo verán que los avisos están en pausa, para que no se preocupen.</p></div></details>
+   <details><summary>¿Y si un día se les olvida? ¿Nos preocupamos por nada?</summary><div><p>Antes de avisar a nadie, les enviamos dos recordatorios. Con un toque o un «Sí», todo queda en orden. Y si al final avisamos, el mensaje es calmado: te dice que no han hecho su check-in y te sugiere llamarles. Los tiempos se pueden ajustar para tener más margen.</p></div></details>
+   <details><summary>¿La familia puede ver dónde están todo el rato?</summary><div><p>No. La ubicación solo se comparte si no responden y saltan los avisos. En el día a día, el círculo solo ve si han hecho su check-in.</p></div></details>
+   <details><summary>¿Qué datos guardáis y dónde?</summary><div><p>Solo lo necesario para que funcione: el nombre, los contactos de confianza, el horario de check-in y, únicamente cuando salta un aviso, la última ubicación. Los guardaremos cifrados en servidores de la Unión Europea, cumpliendo el RGPD. Nunca vendemos datos. Más información en la <a href="/privacidad.html">política de privacidad</a>.</p></div></details>
+   <details><summary>¿Sustituye a la teleasistencia o al 112?</summary><div><p>No. Es un complemento. ¿Sigues vivo? avisa a las personas que tú elijas. Si hay una urgencia, llama siempre al 112.</p></div></details>
+   <details><summary>¿En qué se diferencia de la teleasistencia municipal o de Cruz Roja?</summary><div><p>La teleasistencia suele funcionar con un pulsador o un aparato en casa conectado a una central de atención, y se gestiona a través de servicios sociales o de una entidad. ¿Sigues vivo? es más sencilla: un check-in diario desde el móvil o por WhatsApp y, si no llega, avisamos a tu propia gente. No hay central de atención. Se pueden usar las dos a la vez.</p></div></details>
    <details><summary>¿Cómo cancelo la suscripción?</summary><div><p>Cuando quieras, desde los ajustes de suscripciones de tu móvil (App Store o Google Play). Sin permanencia. Al cancelar, pasas al plan Básico gratuito.</p></div></details>
-   <details><summary>¿Cuándo sale la app?</summary><div><p>Estamos preparando la versión para iPhone y Android. Apúntate a la lista de espera y te avisaremos por correo el día del lanzamiento.</p></div></details>
+   <details><summary>¿Cuándo sale la app?</summary><div><p>Estamos preparando la versión para iPhone y Android. Apúntate a la lista de espera y te escribiremos el día del lanzamiento.</p></div></details>
   </div>
  </div>
 </section>
 
-<!-- 11. LLAMAMIENTO FINAL -->
+<!-- 10. LLAMAMIENTO FINAL -->
 <section class="final" aria-labelledby="h-final">
  <div class="wrap">
   <div class="box">
    <div class="center">
     <h2 id="h-final">Que nadie pase días sin que alguien sepa de él</h2>
-    <p class="lead">Apúntate a la lista de espera y te avisamos el día del lanzamiento.</p>
+    <p class="lead">Apúntate a la lista de espera y te escribiremos el día del lanzamiento.</p>
    </div>
-   <p class="oferta"><strong>Oferta de lanzamiento:</strong> los primeros 5.000 en apuntarse tendrán 3 meses de Premium gratis.</p>
-   <form class="reg" method="POST" action="/api/registro" aria-label="Lista de espera (final)">
+   <div class="reg-wrap">
+   <form class="reg" id="apuntate-final" method="POST" action="/api/registro" aria-label="Lista de espera (final)" novalidate>
+    <!-- [SERVICIO FORMULARIO]: ahora los correos se guardan en la base de datos de la propia web (Cloudflare KV, /api/registro). Si cambias a Brevo, MailerLite u otro servicio, cambia aquí el action y en functions/api. -->
     <input type="hidden" name="origen" value="final">
+    
     <p hidden><label>No rellenar: <input name="web" tabindex="-1" autocomplete="off"></label></p>
     <div>
      <label class="f" for="email2">Tu correo electrónico</label>
-     <input id="email2" name="email" type="email" required maxlength="254" placeholder="nombre@correo.com" autocomplete="email">
+     <input id="email2" name="email" type="email" required maxlength="254" placeholder="nombre@correo.com" autocomplete="email" aria-describedby="email2-error">
+     <p class="error" id="email2-error" hidden></p>
     </div>
     <fieldset>
      <legend>¿Para quién es?</legend>
@@ -611,10 +673,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
       <label class="opt"><input type="radio" name="para" value="para-los-dos"> Para los dos</label>
      </div>
     </fieldset>
-    <label class="acepto"><input type="checkbox" name="acepto" value="1" required><span>Acepto la <a href="/privacidad.html">política de privacidad</a> y que me aviséis por correo del lanzamiento.</span></label>
+    <div class="casillas">
+     <label class="acepto"><input type="checkbox" name="privacidad" value="1" required aria-describedby="privacidad2-error"><span>He leído la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+     <p class="error" id="privacidad2-error" hidden></p>
+     <label class="acepto"><input type="checkbox" name="novedades" value="1" required aria-describedby="novedades2-error"><span>Quiero recibir un correo cuando salga la app.</span></label>
+     <p class="error" id="novedades2-error" hidden></p>
+    </div>
+    <p class="oferta"><strong>Oferta de lanzamiento:</strong> los primeros 5.000 en apuntarse tendrán 3 meses de Premium gratis.</p>
     <button class="btn" type="submit">Apuntarme a la lista de espera</button>
    </form>
-   <p class="estado" role="status" hidden></p>
+   <p class="estado err" role="alert" hidden></p>
+   <div class="ok" tabindex="-1" hidden>
+    <p class="ok-t" role="status"></p>
+    <p>¿Tienes hermanos? Cuéntaselo: así también estarán tranquilos.</p>
+    <a class="btn wa-btn" href="https://wa.me/?text=" target="_blank" rel="noopener">Compártelo con tus hermanos por WhatsApp</a>
+    <button class="btn sec copiar" type="button">Copiar el enlace</button>
+    <p class="copiado" aria-live="polite"></p>
+   </div>
+   </div>
   </div>
  </div>
 </section>
@@ -623,39 +699,112 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 
 <footer>
  <div class="wrap">
-  <a class="logo" href="#"><img src="perfil.png" alt="" width="40" height="40">¿Sigues vivo?</a>
-  <span>Hecha en España · <a href="/privacidad.html">Política de privacidad</a></span>
+  <div class="cols">
+   <div>
+    <a class="logo" href="#"><img src="perfil.png" alt="" width="40" height="40">¿Sigues vivo?</a>
+    <p>Un toque o un WhatsApp al día para saber que tus padres están bien.</p>
+    <p>Próximamente en App Store y Google Play.</p>
+   </div>
+   <div>
+    <h2>Contacto</h2>
+    <p>Responsable: Nerea Muñoz Pont</p>
+    <p><a href="mailto:siguesvivo.app@gmail.com">siguesvivo.app@gmail.com</a></p>
+   </div>
+   <div>
+    <h2>Síguenos: @siguesvivo.app</h2>
+    <ul>
+     <li><a href="https://www.tiktok.com/@siguesvivo.app" rel="noopener">TikTok</a></li>
+     <li><a href="https://www.instagram.com/siguesvivo.app/" rel="noopener">Instagram</a></li>
+     <li><a href="https://www.facebook.com/siguesvivo.app" rel="noopener">Facebook</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="pie">
+   <span>Hecha en España</span>
+   <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Política de privacidad</a></span>
+  </div>
  </div>
 </footer>
 
 <script>
-/* precios: el HTML ya trae los planes; aquí solo se cambia entre mensual y anual */
-const precios = document.getElementById('precios');
-for (const b of precios.querySelectorAll('.periodo button')) {
- b.addEventListener('click', () => {
-  const anual = b.dataset.periodo === 'anual';
-  precios.classList.toggle('anual', anual);
-  for (const x of precios.querySelectorAll('.periodo button')) x.setAttribute('aria-pressed', x === b);
- });
+const WEB = 'https://siguesvivo-web.pages.dev/';
+const TEXTO_COMPARTIR = 'Mira, he encontrado una app para saber cada día que papá y mamá están bien. Me he apuntado a la lista de espera, por si te interesa: ';
+const OBJETIVO_OFERTA = 5000;
+const MSG = {
+ oferta: '¡Apuntado! Te escribiremos el día del lanzamiento. Tienes reservados tus 3 meses de Premium gratis.',
+ sinOferta: '¡Apuntado! Te escribiremos el día del lanzamiento.', // cuando ya hay más de 5.000 inscritos
+ yaEstaba: '¡Ya estabas apuntado! Te escribiremos el día del lanzamiento.',
+ emailVacio: 'Escribe tu correo electrónico para poder avisarte.',
+ emailMal: 'Revisa tu correo: parece que falta algo (por ejemplo, nombre@correo.com).',
+ privacidad: 'Marca esta casilla para continuar.',
+ novedades: 'Marca esta casilla para que podamos escribirte cuando salga la app.',
+ red: 'No hay conexión. Comprueba tu internet e inténtalo de nuevo.',
+ fallo: 'Algo ha fallado. Inténtalo de nuevo en un momento.'
+};
+
+/* de dónde viene la visita: parámetros UTM (se guardan durante la visita) */
+const ORIGEN = {};
+try {
+ const q = new URLSearchParams(location.search);
+ for (const k of ['utm_source', 'utm_campaign']) {
+  const v = q.get(k) || sessionStorage.getItem(k);
+  if (v) { ORIGEN[k] = v.slice(0, 60); sessionStorage.setItem(k, ORIGEN[k]); }
+ }
+} catch (e) {}
+
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
+function marcar(f, campo, msg) {
+ const inp = f.elements[campo], err = f.querySelector('#' + inp.getAttribute('aria-describedby'));
+ err.textContent = msg || ''; err.hidden = !msg;
+ if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+ return !msg;
+}
+function validar(f) {
+ const e = f.elements.email.value.trim();
+ const ok = [
+  marcar(f, 'email', !e ? MSG.emailVacio : !EMAIL.test(e) ? MSG.emailMal : ''),
+  marcar(f, 'privacidad', f.elements.privacidad.checked ? '' : MSG.privacidad),
+  marcar(f, 'novedades', f.elements.novedades.checked ? '' : MSG.novedades)
+ ];
+ const primero = ['email', 'privacidad', 'novedades'][ok.indexOf(false)];
+ if (primero) f.elements[primero].focus();
+ return !primero;
 }
 
-/* lista de espera */
+const enlaceCompartir = WEB + '?utm_source=whatsapp&utm_campaign=compartir';
 for (const f of document.querySelectorAll('form.reg')) {
- f.addEventListener('submit', async e => {
-  e.preventDefault();
-  const st = f.nextElementSibling, btn = f.querySelector('button');
-  btn.disabled = true; st.hidden = false; st.classList.remove('err'); st.textContent = 'Apuntándote…';
+ const caja = f.parentElement, estado = caja.querySelector('.estado'), ok = caja.querySelector('.ok');
+ f.elements.email.addEventListener('input', () => { if (f.elements.email.hasAttribute('aria-invalid') && EMAIL.test(f.elements.email.value.trim())) marcar(f, 'email', ''); });
+ for (const c of ['privacidad', 'novedades']) f.elements[c].addEventListener('change', () => { if (f.elements[c].checked) marcar(f, c, ''); });
+ f.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  estado.hidden = true;
+  if (!validar(f)) return;
+  const btn = f.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Apuntándote…';
+  const datos = new FormData(f);
+  for (const [k, v] of Object.entries(ORIGEN)) datos.set(k, v);
   try {
-   const r = await fetch('/api/registro', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
-   const d = await r.json();
-   if (!r.ok) throw new Error(d.error || 'Algo ha fallado. Inténtalo de nuevo.');
-   st.textContent = d.nuevo ? '¡Ya estás dentro! Te avisaremos por correo el día del lanzamiento.' : 'Ya estabas en la lista. Te avisaremos el día del lanzamiento.';
-   f.reset();
-   const pe = f.querySelector('.plan-elegido'); if (pe) pe.hidden = true;
-  } catch (err) {
-   st.classList.add('err');
-   st.textContent = err.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo de nuevo.' : err.message;
-  } finally { btn.disabled = false; }
+   const r = await fetch('/api/registro', { method: 'POST', headers: { 'Accept': 'application/json' }, body: datos });
+   const d = await r.json().catch(() => ({}));
+   if (!r.ok) {
+    if (d.campo && f.elements[d.campo]) { marcar(f, d.campo, d.error); f.elements[d.campo].focus(); }
+    else { estado.textContent = d.error || MSG.fallo; estado.hidden = false; }
+    return;
+   }
+   ok.querySelector('.ok-t').textContent = !d.nuevo ? MSG.yaEstaba : (d.total && d.total <= OBJETIVO_OFERTA ? MSG.oferta : MSG.sinOferta);
+   ok.querySelector('.wa-btn').href = 'https://wa.me/?text=' + encodeURIComponent(TEXTO_COMPARTIR + enlaceCompartir);
+   f.hidden = true; ok.hidden = false; ok.focus();
+  } catch (e) {
+   estado.textContent = MSG.red; estado.hidden = false;
+  } finally {
+   btn.disabled = false; btn.textContent = 'Apuntarme a la lista de espera';
+  }
+ });
+ ok.querySelector('.copiar').addEventListener('click', async () => {
+  const out = ok.querySelector('.copiado');
+  try { await navigator.clipboard.writeText(enlaceCompartir); out.textContent = 'Enlace copiado. Ya puedes pegarlo donde quieras.'; }
+  catch (e) { out.textContent = 'Copia este enlace: ' + enlaceCompartir; }
  });
 }
 
@@ -674,15 +823,6 @@ for (const a of document.querySelectorAll('a[data-para], a[data-plan]')) {
   setTimeout(() => document.getElementById('email1').focus({ preventScroll: true }), 400);
  });
 }
-
-/* móvil de muestra: el botón se puede pulsar */
-const tap = document.getElementById('tap'), msg = document.getElementById('msg');
-tap.addEventListener('click', () => {
- const done = tap.classList.toggle('done');
- tap.setAttribute('aria-pressed', done);
- tap.innerHTML = done ? 'Hecho ✓' : 'Estoy<br>bien';
- msg.textContent = done ? 'Tu círculo ya sabe que estás bien. ¡Hasta mañana!' : 'Tu hora: antes de las 10:00';
-});
 </script>
 </body>
 </html>

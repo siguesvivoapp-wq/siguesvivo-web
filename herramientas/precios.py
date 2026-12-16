@@ -40,7 +40,6 @@ def tarjeta(p, d):
         o.append(f' <p class="price"><span class="m">{e(p["mensual"])}<small>/mes</small></span>'
                  f'<span class="a">{e(p["anual"])}<small>/año</small></span></p>')
         o.append(f' <p class="eq a">Equivale a {e(p["anualMes"])}/mes</p>')
-        o.append(f' <p class="eq solo-nojs">o {e(p["anual"])}/año ({e(p["anualMes"])}/mes)</p>')
     else:
         o.append(f' <p class="price">{e(p["mensual"])}<small> {e(p.get("periodo", ""))}</small></p>')
     o.append(f' <p class="iva">{e(d["iva"])}</p>')
@@ -61,10 +60,10 @@ def tarjeta(p, d):
 def generar(d):
     s = d["selector"]
     partes = [
-        '<div class="periodo" role="group" aria-label="Forma de pago">',
-        f' <button type="button" data-periodo="mensual" aria-pressed="true">{e(s["mensual"])}</button>',
-        f' <button type="button" data-periodo="anual" aria-pressed="false">{e(s["anual"])} <span>({e(s["ahorro"])})</span></button>',
-        '</div>',
+        '<fieldset class="periodo"><legend class="sr">Forma de pago</legend>',
+        f' <input class="sr" type="radio" name="periodo" id="periodo-mensual" value="mensual" checked><label for="periodo-mensual">{e(s["mensual"])}</label>',
+        f' <input class="sr" type="radio" name="periodo" id="periodo-anual" value="anual"><label for="periodo-anual">{e(s["anual"])} <span>({e(s["ahorro"])})</span></label>',
+        '</fieldset>',
         '<div class="plans" id="planes">',
         *[tarjeta(p, d) for p in d["planes"]],
         '</div>',

@@ -21,3 +21,12 @@ Los precios y lo que incluye cada plan están en un único bloque de datos dentr
 
 Regenera las tarjetas en el HTML (así se ven aunque no cargue JavaScript).
 `python3 herramientas/precios.py --comprobar` avisa si el HTML no está al día.
+
+## Lista de espera (functions/api)
+- Cada registro guarda: email, para quién, fecha, origen (botón o plan), utm_source, utm_campaign y la prueba del consentimiento (fecha, versión y texto exacto de las dos casillas).
+- Si cambias el texto de las casillas en index.html, cambia también `CONSENTIMIENTO` (texto y versión) en `functions/api/[[ruta]].js`.
+- Para saber qué vídeo o red trae inscritos, enlaza la web con UTM, por ejemplo: `https://siguesvivo-web.pages.dev/?utm_source=tiktok&utm_campaign=v7`.
+- Exportar a CSV: `/api/exportar?clave=…` (la clave está en las variables de Cloudflare, no aquí).
+
+## Marcadores por rellenar
+[TU FOTO] y [TU HISTORIA] (sección «Quiénes somos», oculta hasta rellenarla), [IMAGEN COMPARTIR] (hay una provisional, compartir.png), [CÓDIGO ANALÍTICA] y [SERVICIO FORMULARIO].
