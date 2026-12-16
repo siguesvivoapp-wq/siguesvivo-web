@@ -166,8 +166,11 @@ section.alt .card{background:var(--bg)}
 .plan .price small{font-size:19px;font-weight:600;color:var(--soft)}
 .plan .eq,.plan .iva,.plan .nota{font-size:16px;color:var(--soft);margin:6px 0 0}
 .plan .nota{font-weight:600;color:var(--ink)}
-.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;flex:1;align-content:start}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:14px;flex:1;align-content:start}
 .plan li{display:flex;gap:10px}
+.plan li .d{display:block;font-size:16px;color:var(--soft);margin-top:2px;line-height:1.45}
+.plan li .d+.d{margin-top:4px}
+.plan li .d b{color:var(--ink);font-weight:700}
 .plan li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c41a15' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
 .plan .a{display:none}
 .anual .plan .m{display:none}
@@ -420,12 +423,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    "mensual": "0 €",
    "periodo": "para siempre",
    "incluye": [
-    "Check-in diario en la app con un toque",
-    "1 círculo de hasta 3 contactos",
-    "Aviso por WhatsApp si no respondes",
-    "Tu última ubicación en el aviso",
-    "1 hora fija de check-in",
-    "Pausar avisos (vacaciones, hospital, viaje)"
+    {
+     "t": "Check-in diario en la app con un toque",
+     "d": "Cada día, a tu hora, pulsas «Estoy bien» y tu círculo sabe que todo va bien."
+    },
+    {
+     "t": "1 círculo de hasta 3 contactos",
+     "d": "Las personas que recibirán el aviso: por ejemplo, tus hijos o un vecino."
+    },
+    {
+     "t": "Aviso por WhatsApp si no respondes",
+     "d": "Si no haces el check-in, primero te lo recordamos. Si sigues sin responder, les escribimos."
+    },
+    {
+     "t": "Tu última ubicación en el aviso",
+     "d": "Solo se comparte cuando salta el aviso, para que sepan dónde buscarte."
+    },
+    {
+     "t": "1 hora fija de check-in",
+     "d": "Eliges una hora y es la misma todos los días."
+    },
+    {
+     "t": "Pausar avisos (vacaciones, hospital, viaje)",
+     "d": "Si vas a estar fuera o ingresado, paras los avisos y los reactivas al volver."
+    }
    ],
    "boton": "Apuntarme gratis"
   },
@@ -438,10 +459,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    "anualMes": "3,33 €",
    "incluye": [
     "Todo lo de Básico",
-    "Círculos ilimitados",
-    "Aviso extra por SMS y llamada",
-    "Modos cita, ruta y viaje con temporizador",
-    "Horarios flexibles (varias horas, distintas según el día)"
+    {
+     "t": "Círculos ilimitados",
+     "d": "Tantos grupos como quieras (familia, amigos, compañeros de piso) y eliges a quién avisar en cada caso."
+    },
+    {
+     "t": "Aviso extra por SMS y llamada",
+     "d": "Si un WhatsApp no basta, tu círculo recibe también un SMS y una llamada."
+    },
+    {
+     "t": "Modos cita, ruta y viaje con temporizador",
+     "d": [
+      "Cita: quedas con alguien que no conoces y pones una hora para confirmar que todo va bien.",
+      "Ruta: antes de salir a la montaña o a correr, dices a qué hora vuelves.",
+      "Viaje: marcas tu hora de llegada y tu círculo sabrá si has llegado bien.",
+      "Si no confirmas a tiempo, avisamos."
+     ]
+    },
+    {
+     "t": "Horarios flexibles (varias horas, distintas según el día)",
+     "d": "Por ejemplo, a las 9:00 entre semana y a las 11:00 el fin de semana, o dos check-ins al día."
+    }
    ],
    "boton": "Quiero Premium",
    "para": "para-mi"
@@ -458,10 +496,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    "nota": "Solo 2,50 € por persona al mes. Sin aparatos ni permanencia.",
    "notaAnual": "Solo 1,87 € por persona al mes. Sin aparatos ni permanencia.",
    "incluye": [
-    "Todo lo de Premium para hasta 4 personas protegidas",
-    "Check-in por WhatsApp, sin instalar la app",
-    "Panel para ver a todos de un vistazo",
-    "Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»"
+    {
+     "t": "Todo lo de Premium para hasta 4 personas protegidas",
+     "d": "Por ejemplo, tu padre, tu madre y tus suegros, cada uno con su propio check-in."
+    },
+    {
+     "t": "Check-in por WhatsApp, sin instalar la app",
+     "d": "Cada día les llega un mensaje y contestan «Sí». No necesitan instalar nada ni saber usar apps."
+    },
+    {
+     "t": "Panel para ver a todos de un vistazo",
+     "d": "Desde tu móvil ves quién ha hecho hoy su check-in y quién no."
+    },
+    {
+     "t": "Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»",
+     "d": "Te llega cada semana, para saber cómo va todo sin tener que preguntar."
+    }
    ],
    "boton": "Quiero el plan Familia",
    "para": "para-mis-padres"
@@ -481,7 +531,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
  <p class="for">Para empezar a cuidarte.</p>
  <p class="price">0 €<small> para siempre</small></p>
  <p class="iva">IVA incluido</p>
- <ul><li>Check-in diario en la app con un toque</li><li>1 círculo de hasta 3 contactos</li><li>Aviso por WhatsApp si no respondes</li><li>Tu última ubicación en el aviso</li><li>1 hora fija de check-in</li><li>Pausar avisos (vacaciones, hospital, viaje)</li></ul>
+ <ul><li><div>Check-in diario en la app con un toque<span class="d">Cada día, a tu hora, pulsas «Estoy bien» y tu círculo sabe que todo va bien.</span></div></li><li><div>1 círculo de hasta 3 contactos<span class="d">Las personas que recibirán el aviso: por ejemplo, tus hijos o un vecino.</span></div></li><li><div>Aviso por WhatsApp si no respondes<span class="d">Si no haces el check-in, primero te lo recordamos. Si sigues sin responder, les escribimos.</span></div></li><li><div>Tu última ubicación en el aviso<span class="d">Solo se comparte cuando salta el aviso, para que sepan dónde buscarte.</span></div></li><li><div>1 hora fija de check-in<span class="d">Eliges una hora y es la misma todos los días.</span></div></li><li><div>Pausar avisos (vacaciones, hospital, viaje)<span class="d">Si vas a estar fuera o ingresado, paras los avisos y los reactivas al volver.</span></div></li></ul>
  <a class="btn sec" href="#apuntate" data-origen="plan-basico" data-plan="Básico">Apuntarme gratis</a>
 </article>
 <article class="plan" aria-labelledby="plan-premium">
@@ -491,7 +541,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
  <p class="eq a">Equivale a 3,33 €/mes</p>
  <p class="eq solo-nojs">o 39,99 €/año (3,33 €/mes)</p>
  <p class="iva">IVA incluido</p>
- <ul><li>Todo lo de Básico</li><li>Círculos ilimitados</li><li>Aviso extra por SMS y llamada</li><li>Modos cita, ruta y viaje con temporizador</li><li>Horarios flexibles (varias horas, distintas según el día)</li></ul>
+ <ul><li><div>Todo lo de Básico</div></li><li><div>Círculos ilimitados<span class="d">Tantos grupos como quieras (familia, amigos, compañeros de piso) y eliges a quién avisar en cada caso.</span></div></li><li><div>Aviso extra por SMS y llamada<span class="d">Si un WhatsApp no basta, tu círculo recibe también un SMS y una llamada.</span></div></li><li><div>Modos cita, ruta y viaje con temporizador<span class="d"><b>Cita:</b> quedas con alguien que no conoces y pones una hora para confirmar que todo va bien.</span><span class="d"><b>Ruta:</b> antes de salir a la montaña o a correr, dices a qué hora vuelves.</span><span class="d"><b>Viaje:</b> marcas tu hora de llegada y tu círculo sabrá si has llegado bien.</span><span class="d">Si no confirmas a tiempo, avisamos.</span></div></li><li><div>Horarios flexibles (varias horas, distintas según el día)<span class="d">Por ejemplo, a las 9:00 entre semana y a las 11:00 el fin de semana, o dos check-ins al día.</span></div></li></ul>
  <a class="btn sec" href="#apuntate" data-origen="plan-premium" data-plan="Premium" data-para="para-mi">Quiero Premium</a>
 </article>
 <article class="plan dest" aria-labelledby="plan-familia">
@@ -503,7 +553,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
  <p class="eq solo-nojs">o 89,99 €/año (7,50 €/mes)</p>
  <p class="iva">IVA incluido</p>
  <p class="nota"><span class="m">Solo 2,50 € por persona al mes. Sin aparatos ni permanencia.</span><span class="a">Solo 1,87 € por persona al mes. Sin aparatos ni permanencia.</span></p>
- <ul><li>Todo lo de Premium para hasta 4 personas protegidas</li><li>Check-in por WhatsApp, sin instalar la app</li><li>Panel para ver a todos de un vistazo</li><li>Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»</li></ul>
+ <ul><li><div>Todo lo de Premium para hasta 4 personas protegidas<span class="d">Por ejemplo, tu padre, tu madre y tus suegros, cada uno con su propio check-in.</span></div></li><li><div>Check-in por WhatsApp, sin instalar la app<span class="d">Cada día les llega un mensaje y contestan «Sí». No necesitan instalar nada ni saber usar apps.</span></div></li><li><div>Panel para ver a todos de un vistazo<span class="d">Desde tu móvil ves quién ha hecho hoy su check-in y quién no.</span></div></li><li><div>Resumen semanal: «Esta semana, tus padres han estado bien 7 de 7 días»<span class="d">Te llega cada semana, para saber cómo va todo sin tener que preguntar.</span></div></li></ul>
  <a class="btn" href="#apuntate" data-origen="plan-familia" data-plan="Familia" data-para="para-mis-padres">Quiero el plan Familia</a>
 </article>
 </div>

@@ -14,6 +14,21 @@ PAGINA = RAIZ / "index.html"
 e = lambda s: html.escape(str(s), quote=True)
 
 
+def explicacion(x):
+    """«Cita: …» → el nombre del modo en negrita."""
+    m = re.match(r"^(\w+): (.*)$", x)
+    return f"<b>{e(m.group(1))}:</b> {e(m.group(2))}" if m else e(x)
+
+
+def item(i):
+    """Una línea de «lo que incluye»: texto solo, o {"t": título, "d": explicación (texto o lista)}."""
+    if isinstance(i, str):
+        return f'<li><div>{e(i)}</div></li>'
+    d = i.get("d") or []
+    d = [d] if isinstance(d, str) else d
+    return f'<li><div>{e(i["t"])}' + ''.join(f'<span class="d">{explicacion(x)}</span>' for x in d) + '</div></li>'
+
+
 def tarjeta(p, d):
     pid = "plan-" + p["id"]
     o = [f'<article class="plan{" dest" if p.get("destacado") else ""}" aria-labelledby="{pid}">']
@@ -34,7 +49,7 @@ def tarjeta(p, d):
             o.append(f' <p class="nota"><span class="m">{e(p["nota"])}</span><span class="a">{e(p["notaAnual"])}</span></p>')
         else:
             o.append(f' <p class="nota">{e(p["nota"])}</p>')
-    o.append(' <ul>' + ''.join(f'<li>{e(i)}</li>' for i in p["incluye"]) + '</ul>')
+    o.append(' <ul>' + ''.join(item(i) for i in p["incluye"]) + '</ul>')
     attrs = f' data-origen="{pid}" data-plan="{e(p["nombre"])}"'
     if p.get("para"):
         attrs += f' data-para="{e(p["para"])}"'
