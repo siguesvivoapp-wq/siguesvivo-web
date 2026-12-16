@@ -147,6 +147,9 @@ section.alt .card{background:var(--bg)}
 .card .ico svg{width:36px;height:36px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card p{margin:0;color:var(--soft)}
 .card .tag{margin:0 0 10px}
+.card p.ej{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.card p.ej b,.modos b{color:var(--ink)}
+.modos{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:8px;color:var(--soft)}
 
 /* precios */
 .periodo{display:none;margin:0 auto 26px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:5px;gap:4px;flex-wrap:wrap;justify-content:center}
@@ -360,12 +363,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
    <h2 id="h-func">Sencilla por fuera, completa por dentro</h2>
   </div>
   <div class="cards c3">
-   <div class="card"><h3>Check-in de un toque</h3><p>Un botón grande y claro. Pensado para que cualquiera lo use sin ayuda.</p></div>
-   <div class="card"><h3>Tu hora, tus reglas</h3><p>Eliges a qué hora haces el check-in y cuánto margen quieres antes de que avisemos.</p></div>
-   <div class="card"><h3>Círculos de confianza</h3><p>Familia, amigos, vecinos. Tú decides quién recibe el aviso y en qué orden.</p></div>
-   <div class="card"><h3>Avisos por WhatsApp, SMS y llamada</h3><p>WhatsApp en todos los planes. SMS y llamada en los planes de pago. Solo si no respondes.</p></div>
-   <div class="card"><h3>Modos cita, ruta y viaje</h3><p>Temporizadores para momentos concretos: si no confirmas a tiempo, avisamos.</p></div>
-   <div class="card"><h3>Pausa cuando lo necesites</h3><p>Vacaciones, un ingreso, un viaje: pausas los avisos y los reactivas cuando quieras.</p></div>
+   <div class="card"><h3>Check-in de un toque</h3><p>Un botón grande y claro. Pensado para que cualquiera lo use sin ayuda.</p><p class="ej"><b>Ejemplo:</b> tu madre desayuna, abre la app, pulsa «Estoy bien» y ya está. Tú ves que hoy todo va bien.</p></div>
+   <div class="card"><h3>Tu hora, tus reglas</h3><p>Eliges a qué hora haces el check-in y cuánto margen quieres antes de que avisemos.</p><p class="ej"><b>Ejemplo:</b> check-in antes de las 10:00 y, si no llega, una hora de margen con recordatorios antes de avisar a nadie.</p></div>
+   <div class="card"><h3>Círculos de confianza</h3><p>Familia, amigos, vecinos. Tú decides quién recibe el aviso y en qué orden.</p><p class="ej"><b>Ejemplo:</b> primero tu hija; si ella no contesta, tu hermano; y después la vecina, que tiene llave de casa.</p></div>
+   <div class="card"><h3>Avisos por WhatsApp, SMS y llamada</h3><p>WhatsApp en todos los planes. SMS y llamada en los planes de pago. Solo si no respondes.</p><p class="ej"><b>Ejemplo:</b> tu círculo recibe «Pepe no ha hecho hoy su check-in. Prueba a llamarle», con su última ubicación.</p></div>
+   <div class="card"><h3>Modos cita, ruta y viaje</h3><p>Temporizadores para momentos concretos: si no confirmas a tiempo, avisamos.</p><ul class="modos"><li><b>Cita:</b> quedas con alguien nuevo y pones las 23:30 para confirmar que todo va bien.</li><li><b>Ruta:</b> sales a la montaña y dices que vuelves a las 18:00.</li><li><b>Viaje:</b> coges el coche a otra ciudad y marcas tu hora de llegada.</li></ul></div>
+   <div class="card"><h3>Pausa cuando lo necesites</h3><p>Vacaciones, un ingreso, un viaje: pausas los avisos y los reactivas cuando quieras.</p><p class="ej"><b>Ejemplo:</b> tu padre pasa una semana en el hospital; pausas los avisos y nadie recibe alertas por error.</p></div>
   </div>
  </div>
 </section>
